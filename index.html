@@ -187,7 +187,77 @@
       <div class="sec-tag-sm">Projects</div>
       <h2 class="section-title reveal">Selected Work</h2>
     </div>
-    <div class="section-count reveal">04</div>
+    <div class="section-count reveal">05</div>
+  </div>
+
+  <!-- TelemaStream — Featured -->
+  <div class="project-featured reveal">
+    <div class="project-preview">
+      <div class="project-preview-inner">
+        <div class="project-preview-bar">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        </div>
+        <div class="preview-content">
+          <div class="preview-line" style="width:70%"></div>
+          <div class="preview-line short"></div>
+          <div class="preview-line lime"></div>
+          <div class="preview-line" style="width:80%"></div>
+          <div class="preview-metrics">
+            <div class="pm"><div class="pm-num">72K</div><div class="pm-lbl">Readings/8s</div></div>
+            <div class="pm"><div class="pm-num">400</div><div class="pm-lbl">Sensors</div></div>
+            <div class="pm"><div class="pm-num">6</div><div class="pm-lbl">Services</div></div>
+          </div>
+          <div class="preview-line" style="width:55%;margin-top:8px"></div>
+          <div class="preview-line short"></div>
+        </div>
+      </div>
+      <div class="project-preview-glow"></div>
+    </div>
+
+    <div class="project-info">
+      <div class="proj-num">01 / 05</div>
+      <div class="proj-type">// Distributed Systems · Real-Time Streaming</div>
+      <div class="proj-name">TelemaStream</div>
+      <div class="proj-sub">High-Throughput IoT Telemetry Pipeline</div>
+
+      <div class="proj-metrics">
+        <div class="metric-badge">
+          <div class="mb-val">72K</div>
+          <div class="mb-lbl">Readings Handled / 8s</div>
+        </div>
+        <div class="metric-badge">
+          <div class="mb-val">48K / 24K</div>
+          <div class="mb-lbl">Accepted / Shed (429)</div>
+        </div>
+        <div class="metric-badge">
+          <div class="mb-val" data-count="400">400</div>
+          <div class="mb-lbl">Virtual Sensors</div>
+        </div>
+      </div>
+
+      <ul class="proj-highlights">
+        <li>Ring buffer + token-bucket rate limiter <strong>sheds load safely</strong> instead of crashing under spike traffic</li>
+        <li>Kafka-compatible streaming (Redpanda) decouples ingestion from a slow downstream DB</li>
+        <li>Go consumer runs real <strong>sliding-window analytics</strong> (5 min / 10 s slide) with threshold alerting</li>
+        <li>Lambda-architecture storage split: TimescaleDB hot path + MinIO/Parquet-style cold archive</li>
+        <li>Live Next.js Bento dashboard over WebSocket, with a client-side demo-data fallback</li>
+      </ul>
+
+      <div class="proj-stack">
+        <span class="stag">Go</span>
+        <span class="stag">TypeScript</span>
+        <span class="stag">Next.js</span>
+        <span class="stag">Redpanda / Kafka</span>
+        <span class="stag">TimescaleDB</span>
+        <span class="stag">MinIO</span>
+        <span class="stag">Docker</span>
+      </div>
+
+      <div class="proj-links">
+        <a href="https://github.com/gbabhi125-svg/project-telemastream" target="_blank" class="plink">↗ GitHub</a>
+        <a href="https://telemastream-dashboard.vercel.app" target="_blank" class="plink">↗ Live Demo</a>
+      </div>
+    </div>
   </div>
 
   <!-- AASE — Featured -->
@@ -215,7 +285,7 @@
     </div>
 
     <div class="project-info">
-      <div class="proj-num">01 / 04</div>
+      <div class="proj-num">02 / 05</div>
       <div class="proj-type">// Agentic AI · Multi-Agent System</div>
       <div class="proj-name">AASE</div>
       <div class="proj-sub">Agent Autopsy & Self-Evolution Engine</div>
@@ -264,7 +334,7 @@
 
     <!-- AgroSentinel -->
     <div class="project-card-sm reveal-left">
-      <div class="card-num">02 / 04</div>
+      <div class="card-num">03 / 05</div>
       <div class="card-type">// ML · Full-Stack · Python</div>
       <div class="card-name">AgroSentinel India</div>
       <div class="card-sub">Agricultural Risk Intelligence Platform</div>
@@ -300,7 +370,7 @@
     <!-- Vigilance AI (upgraded with UEBA identity-risk modules) -->
     <div class="project-card-sm reveal">
       <span class="status-badge upgraded">Upgraded</span>
-      <div class="card-num">03 / 04</div>
+      <div class="card-num">04 / 05</div>
       <div class="card-type">// Cybersecurity · Identity & Access · UEBA</div>
       <div class="card-name">Vigilance AI</div>
       <div class="card-sub">Identity Risk & Blast-Radius Intelligence Engine</div>
@@ -337,7 +407,7 @@
     <!-- REACH -->
     <div class="project-card-sm reveal-right">
       <span class="status-badge new">New</span>
-      <div class="card-num">04 / 04</div>
+      <div class="card-num">05 / 05</div>
       <div class="card-type">// Full-Stack · Social Impact · Waste-Tech</div>
       <div class="card-name">REACH</div>
       <div class="card-sub">Fair-Price Platform for Informal Waste Collection</div>
