@@ -1,3 +1,8 @@
+// Respect the OS/browser "reduce motion" preference across the whole page:
+// the heavy galaxy canvas, the cursor-driven floaters, and (via CSS) the
+// orbit spins and marquee scroll all back off for anyone who has asked for it.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Mobile menu toggle
 const navBurger = document.getElementById('navBurger');
 const mobileMenu = document.getElementById('mobileMenu');
@@ -345,13 +350,19 @@ if (canvas) {
       return particles.length > 0;
     });
 
-    requestAnimationFrame(tick);
+    if (!prefersReducedMotion) requestAnimationFrame(tick);
   }
 
   buildSprites();
   resize();
   initField();
-  tick();
+  if (prefersReducedMotion) {
+    // Draw one calm, static frame instead of a perpetual animation loop.
+    nextMeteorAt = Infinity;
+    tick();
+  } else {
+    tick();
+  }
   window.addEventListener('resize', () => { resize(); initField(); });
 }
 
@@ -394,14 +405,79 @@ function initFloaters() {
   }
   loop();
 }
-initFloaters();
+if (!prefersReducedMotion) initFloaters();
 
-// Project orbit: clicking a planet opens that project
-document.querySelectorAll('#projectOrbit .planet[data-url]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    window.open(btn.getAttribute('data-url'), '_blank', 'noopener');
-  });
+// ─────────────────────────────────────────────────────────────────
+// Project deep dive panel: clicking a planet no longer jumps straight
+// off-site. It opens an in-page panel with the same honest metrics as
+// the bento cards, so a visitor reads a little more before leaving,
+// with the real Code/Live links at the bottom.
+// ─────────────────────────────────────────────────────────────────
+const PROJECT_DETAILS = {
+  aase: {
+    title: 'AASE', sub: 'Agent Autopsy & Self-Evolution Engine',
+    desc: "Detects why an LLM agent failed through deterministic checks and a three-agent debate, then rewrites the agent's own system prompt with no retraining.",
+    metrics: [['70 / 70', 'controlled diagnosis benchmark'], ['184 traces', 'Who&When benchmark, ICML 2025'], ['33% → 100%', 'unseen-task recovery, zero regressions']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/aase']]
+  },
+  telemastream: {
+    title: 'TelemaStream', sub: 'High-Throughput IoT Telemetry Pipeline',
+    desc: 'A Go ingestion service with deliberate backpressure load shedding, feeding a Lambda-style hot/cold storage split and a live Next.js dashboard.',
+    metrics: [['72,000 / 8s', 'sensor readings under spike load'], ['~48k / ~24k', 'accepted vs. shed, memory stayed flat'], ['Go + Redpanda', '+ TimescaleDB + MinIO']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/Project-TelemaStream'], ['Live Dashboard →', 'https://telemastream-dashboard.vercel.app']]
+  },
+  zerol7: {
+    title: 'ZeroL7', sub: 'Layer 7 Reverse Proxy & WAF, in Go',
+    desc: 'No net/http on the hot path: a hand rolled HTTP/1.1 parser, a dual pass regex plus structural WAF, and zero downtime hot config reload.',
+    metrics: [['< 3.0ms', 'WAF inspection latency budget, tested'], ['RE2-based', 'regex, immune to ReDoS'], ['CI-gated', 'blocks live SQLi/XSS before k6 load test']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/ZeroL7']]
+  },
+  agrosentinel: {
+    title: 'AgroSentinel India', sub: 'ML Crop-Risk Platform for Indian Farmers',
+    desc: 'Four trained ML models behind a 12-endpoint Flask API and a full React interface, in six Indian languages.',
+    metrics: [['0.9743 R²', 'yield prediction, best of 6 algorithms'], ['99.84%', 'drought-risk classification accuracy'], ['236,449', 'records, 105 crops, 33 states']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/agro-sentinel-india'], ['Live →', 'https://agro-sentinel-india.vercel.app']]
+  },
+  agrivein: {
+    title: 'AgriVein', sub: 'Groundwater & Borewell Suitability Scanner',
+    desc: 'Estimates soil moisture, groundwater depth and borewell success from a single GPS pin, built on free public satellite and weather APIs.',
+    metrics: [['NASA POWER', '+ Open-Meteo, no paid keys'], ['Next.js 16', 'React-Leaflet interactive map'], ['Transparent', 'formula, not a black box']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/AgriVein'], ['Live →', 'https://agrivein.vercel.app']]
+  },
+  xuba: {
+    title: 'X-UBA', sub: 'Insider Threat / UEBA Detection, MCA Major Project',
+    desc: 'Fuses four risk signals through a meta-model with SHAP-explained decisions, tested against a 10,000-identity synthetic dataset.',
+    metrics: [['F1 = 0.882', 'fused risk model vs. 0.862 best single signal'], ['94.1%', 'anomaly detection accuracy, XGBoost'], ['74x', 'SHAP explanation fidelity over random features']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/x-uba'], ['Demo →', 'https://vigilance-ai-theta.vercel.app']]
+  }
+};
+
+const projPanel = document.getElementById('projectOrbitPanel');
+const projPanelTitle = document.getElementById('projectOrbitTitle');
+const projPanelSub = document.getElementById('projectOrbitSub');
+const projPanelDesc = document.getElementById('projectOrbitDesc');
+const projPanelMetrics = document.getElementById('projectOrbitMetrics');
+const projPanelLinks = document.getElementById('projectOrbitLinks');
+const projPanelClose = document.getElementById('projectOrbitClose');
+
+function openProjectPanel(key) {
+  const p = PROJECT_DETAILS[key];
+  if (!p || !projPanel) return;
+  projPanelTitle.textContent = p.title;
+  projPanelSub.textContent = p.sub;
+  projPanelDesc.textContent = p.desc;
+  projPanelMetrics.innerHTML = p.metrics.map(([v, l]) => `<div><strong>${v}</strong><span>${l}</span></div>`).join('');
+  projPanelLinks.innerHTML = p.links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
+  projPanel.classList.add('open');
+  projPanel.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+document.querySelectorAll('#projectOrbit .planet[data-project]').forEach(btn => {
+  btn.addEventListener('click', () => openProjectPanel(btn.getAttribute('data-project')));
 });
+if (projPanelClose) {
+  projPanelClose.addEventListener('click', () => projPanel.classList.remove('open'));
+}
 
 // Skill orbit: clicking a planet opens a panel listing that category's skills
 const SKILL_CATEGORIES = {
@@ -452,3 +528,192 @@ if (heroSection) {
   heroSection.style.opacity = '1';
   heroSection.style.transform = 'none';
 }
+
+// ─────────────────────────────────────────────────────────────────
+// Boot sequence: a short terminal style intro that plays once per
+// browser session, in keeping with the "gbabhilash.sys" branding.
+// Skippable by any key or click, and skipped entirely for anyone
+// who prefers reduced motion or has already seen it this session.
+// ─────────────────────────────────────────────────────────────────
+(function boot() {
+  const screen = document.getElementById('bootScreen');
+  const linesEl = document.getElementById('bootLines');
+  if (!screen || !linesEl) return;
+
+  let alreadyBooted = false;
+  try { alreadyBooted = sessionStorage.getItem('gba_booted') === '1'; } catch (e) {}
+
+  if (prefersReducedMotion || alreadyBooted) {
+    screen.style.display = 'none';
+    return;
+  }
+  try { sessionStorage.setItem('gba_booted', '1'); } catch (e) {}
+
+  document.body.classList.add('no-scroll');
+
+  const LINES = [
+    '> initializing gbabhilash.sys',
+    '> loading modules: aase, telemastream, zerol7',
+    '> loading modules: agrosentinel, agrivein, x-uba',
+    '> calibrating orbit mechanics',
+    '> rendering galaxy',
+    '> status: ready'
+  ];
+
+  let i = 0;
+  let done = false;
+
+  function finish() {
+    if (done) return;
+    done = true;
+    screen.classList.add('boot-hide');
+    document.body.classList.remove('no-scroll');
+    setTimeout(() => { screen.style.display = 'none'; }, 550);
+    document.removeEventListener('keydown', finish);
+    document.removeEventListener('click', finish);
+  }
+
+  function typeNext() {
+    if (done) return;
+    if (i >= LINES.length) { setTimeout(finish, 450); return; }
+    linesEl.textContent += (i > 0 ? '\n' : '') + LINES[i];
+    i++;
+    setTimeout(typeNext, 230);
+  }
+
+  document.addEventListener('keydown', finish, { once: true });
+  document.addEventListener('click', finish, { once: true });
+  typeNext();
+})();
+
+// ─────────────────────────────────────────────────────────────────
+// Command palette: Ctrl/Cmd+K (or the nav button) opens a small
+// terminal style jump box for quickly navigating the page, matching
+// the developer-tool feel of the rest of the site.
+// ─────────────────────────────────────────────────────────────────
+(function commandPalette() {
+  const overlay = document.getElementById('cmdPalette');
+  const input = document.getElementById('cmdInput');
+  const list = document.getElementById('cmdList');
+  const hintBtn = document.getElementById('cmdHintBtn');
+  if (!overlay || !input || !list) return;
+
+  function scrollToId(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  }
+
+  const COMMANDS = [
+    { label: 'Go to Work', tag: 'section', action: () => scrollToId('work') },
+    { label: 'Go to Architecture', tag: 'section', action: () => scrollToId('architecture') },
+    { label: 'Go to Research', tag: 'section', action: () => scrollToId('research') },
+    { label: 'Go to Skills', tag: 'section', action: () => scrollToId('skills') },
+    { label: 'Go to Contact', tag: 'section', action: () => scrollToId('contact') },
+    { label: 'Open AASE', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('aase'), 250); } },
+    { label: 'Open TelemaStream', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('telemastream'), 250); } },
+    { label: 'Open ZeroL7', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('zerol7'), 250); } },
+    { label: 'Open AgroSentinel India', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('agrosentinel'), 250); } },
+    { label: 'Open AgriVein', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('agrivein'), 250); } },
+    { label: 'Open X-UBA', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('xuba'), 250); } },
+    { label: 'Open GitHub profile', tag: 'link', action: () => window.open('https://github.com/gbabhi125-svg', '_blank', 'noopener') },
+    { label: 'Open LinkedIn', tag: 'link', action: () => window.open('https://linkedin.com/in/gb-abhilash-0a8477299', '_blank', 'noopener') },
+    { label: 'Email me', tag: 'link', action: () => { window.location.href = 'mailto:gbabhi125@gmail.com'; } },
+    { label: 'Open Resume menu', tag: 'resume', action: () => { scrollToId('contact'); } }
+  ];
+
+  let active = 0;
+  let filtered = COMMANDS;
+
+  function render() {
+    list.innerHTML = '';
+    if (!filtered.length) {
+      list.innerHTML = '<li class="cmd-empty">no matches</li>';
+      return;
+    }
+    filtered.forEach((c, idx) => {
+      const li = document.createElement('li');
+      li.className = 'cmd-item' + (idx === active ? ' active' : '');
+      li.innerHTML = `<span>${c.label}</span><span class="ci-tag">${c.tag}</span>`;
+      li.addEventListener('mouseenter', () => { active = idx; render(); });
+      li.addEventListener('click', () => runActive());
+      list.appendChild(li);
+    });
+  }
+
+  function runActive() {
+    const c = filtered[active];
+    if (c) { close(); c.action(); }
+  }
+
+  function filterCommands() {
+    const q = input.value.trim().toLowerCase();
+    filtered = q ? COMMANDS.filter(c => c.label.toLowerCase().includes(q)) : COMMANDS;
+    active = 0;
+    render();
+  }
+
+  function open() {
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    input.value = '';
+    filterCommands();
+    setTimeout(() => input.focus(), 10);
+  }
+
+  function close() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA';
+
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) {
+      e.preventDefault();
+      overlay.classList.contains('open') ? close() : open();
+      return;
+    }
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      open();
+      return;
+    }
+    if (!overlay.classList.contains('open')) return;
+
+    if (e.key === 'Escape') { close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, filtered.length - 1); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); runActive(); }
+  });
+
+  input.addEventListener('input', filterCommands);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  if (hintBtn) hintBtn.addEventListener('click', open);
+})();
+
+// ─────────────────────────────────────────────────────────────────
+// Live GitHub stats: a small, honest footer line pulled straight from
+// the public GitHub API at page load, rather than a hardcoded number.
+// ─────────────────────────────────────────────────────────────────
+(function githubStats() {
+  const el = document.getElementById('ghStats');
+  if (!el) return;
+  fetch('https://api.github.com/users/gbabhi125-svg/repos?per_page=100&sort=pushed')
+    .then(r => { if (!r.ok) throw new Error('github api error'); return r.json(); })
+    .then(repos => {
+      if (!Array.isArray(repos) || !repos.length) throw new Error('no repos');
+      const pub = repos.filter(r => !r.fork);
+      const stars = pub.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
+      const lastPush = pub.reduce((latest, r) => {
+        const d = new Date(r.pushed_at);
+        return d > latest ? d : latest;
+      }, new Date(0));
+      const days = Math.max(0, Math.floor((Date.now() - lastPush.getTime()) / 86400000));
+      const when = days === 0 ? 'today' : days === 1 ? 'yesterday' : `${days} days ago`;
+      el.innerHTML = `<span class="gh-dot"></span>live from GitHub: ${pub.length} public repos, ${stars} stars, last pushed ${when}`;
+    })
+    .catch(() => {
+      el.style.display = 'none';
+    });
+})();
