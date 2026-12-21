@@ -167,6 +167,57 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
 .rc-authors{font-size:16px; margin-bottom:10px;}
 .rc-role{color:var(--sub); font-size:14.5px; margin-bottom:24px;}
 
+/* ── ORBIT SYSTEM (projects / skills as planets around a sun) ── */
+.orbit-system{
+  position:relative; width:100%; max-width:640px; aspect-ratio:1/1; margin:40px auto 10px;
+}
+.orbit-system--sm{max-width:560px;}
+.sun{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 45%,var(--blue) 100%);
+  color:#061018; font-weight:800; font-size:12px; letter-spacing:1px;
+  box-shadow:0 0 40px 10px rgba(56,225,255,.35), 0 0 90px 30px rgba(124,92,255,.18);
+  z-index:2;
+}
+.orbit-ring{
+  position:absolute; top:50%; left:50%; border:1px dashed rgba(255,255,255,.08); border-radius:50%;
+  animation-name:orbitspin; animation-timing-function:linear; animation-iteration-count:infinite;
+}
+.orbit-ring.ccw{animation-direction:reverse;}
+.planet{
+  position:absolute; top:50%; left:100%; transform:translate(-50%,-50%);
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  background:none; border:none; cursor:pointer; padding:6px;
+  animation-name:orbitspin; animation-timing-function:linear; animation-iteration-count:infinite; animation-direction:reverse;
+}
+.orbit-ring.ccw .planet{animation-direction:normal;}
+@keyframes orbitspin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.planet-dot{
+  width:16px; height:16px; border-radius:50%; box-shadow:0 0 14px 3px currentColor; transition:transform .2s;
+  background:currentColor;
+}
+.planet:hover .planet-dot{transform:scale(1.35);}
+.planet-label{
+  font-size:11px; font-weight:700; color:var(--sub); white-space:nowrap;
+  background:rgba(6,9,17,.7); padding:2px 8px; border-radius:999px; border:1px solid var(--border-2);
+  opacity:0; transform:translateY(-4px); transition:opacity .2s, transform .2s; pointer-events:none;
+}
+.planet:hover .planet-label, .planet:focus-visible .planet-label{opacity:1; transform:translateY(0);}
+.orbit-hint{text-align:center; color:var(--label); font-size:12px; margin-top:4px;}
+.orbit-panel{
+  max-width:640px; margin:20px auto 0; background:var(--card); border:1px solid var(--border-2); border-radius:14px;
+  padding:0; max-height:0; overflow:hidden; opacity:0; transition:max-height .3s ease, opacity .3s ease, padding .3s ease;
+  position:relative;
+}
+.orbit-panel.open{padding:22px 26px; max-height:220px; opacity:1;}
+.orbit-panel h4{color:var(--cyan); font-size:14px; margin-bottom:8px;}
+.orbit-panel p{color:var(--sub); font-size:14px; line-height:1.7;}
+.orbit-panel-close{
+  position:absolute; top:10px; right:14px; background:none; border:none; color:var(--label);
+  font-size:20px; cursor:pointer; line-height:1;
+}
+
 /* ── SKILLS ── */
 .marquee-row{
   overflow:hidden; width:100%; margin-bottom:16px;

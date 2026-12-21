@@ -361,6 +361,39 @@ function initFloaters() {
 }
 initFloaters();
 
+// Project orbit: clicking a planet opens that project
+document.querySelectorAll('#projectOrbit .planet[data-url]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    window.open(btn.getAttribute('data-url'), '_blank', 'noopener');
+  });
+});
+
+// Skill orbit: clicking a planet opens a panel listing that category's skills
+const SKILL_CATEGORIES = {
+  languages: { title: 'Languages', list: 'Go, Python, TypeScript, JavaScript, Java, SQL, HTML/CSS' },
+  backend: { title: 'Backend & Systems', list: 'FastAPI, Flask, Node.js, REST APIs, Microservices, WebSockets, PostgreSQL, TimescaleDB, MongoDB' },
+  aiml: { title: 'AI / ML', list: 'scikit-learn, XGBoost, TensorFlow, Pandas, NumPy, SHAP, LangChain, ChromaDB, Groq & Gemini APIs' },
+  frontend: { title: 'Frontend', list: 'React.js, Next.js, D3.js, Chart.js, React-Leaflet, responsive & dark-mode UI' },
+  infra: { title: 'Infra / DevOps', list: 'Docker, Terraform, Redpanda (Kafka API), MinIO (S3), Prometheus, OpenTelemetry, CI/CD, Git, GitHub, Linux, Vercel, Render' }
+};
+const skillPanel = document.getElementById('skillOrbitPanel');
+const skillPanelTitle = document.getElementById('skillOrbitTitle');
+const skillPanelList = document.getElementById('skillOrbitList');
+const skillPanelClose = document.getElementById('skillOrbitClose');
+document.querySelectorAll('#skillOrbit .planet[data-category]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = SKILL_CATEGORIES[btn.getAttribute('data-category')];
+    if (!cat || !skillPanel) return;
+    skillPanelTitle.textContent = cat.title;
+    skillPanelList.textContent = cat.list;
+    skillPanel.classList.add('open');
+    skillPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
+if (skillPanelClose) {
+  skillPanelClose.addEventListener('click', () => skillPanel.classList.remove('open'));
+}
+
 // Fade-in on scroll for sections
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
