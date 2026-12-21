@@ -172,6 +172,20 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
   position:relative; width:100%; max-width:640px; aspect-ratio:1/1; margin:40px auto 10px;
 }
 .orbit-system--sm{max-width:560px;}
+/* orbit-bg: sits behind the section's real content instead of taking up
+   its own block of vertical space. No margin/gap of its own; it's pinned
+   to fill the section and everything else just lays out as if it weren't
+   there. Planets stay clickable, the rest of the ring ignores clicks. */
+.orbit-system.orbit-bg{
+  position:absolute; top:0; left:50%; transform:translateX(-50%);
+  margin:0; width:min(100%,900px); max-width:none; height:100%;
+  z-index:0; pointer-events:none; opacity:.85;
+}
+.orbit-system.orbit-bg .planet{ pointer-events:auto; }
+section#work, section#skills{ position:relative; }
+section#work > *:not(.orbit-bg), section#skills > *:not(.orbit-bg){
+  position:relative; z-index:1;
+}
 .sun{
   position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
   width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center;

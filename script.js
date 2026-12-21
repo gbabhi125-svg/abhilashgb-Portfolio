@@ -74,9 +74,13 @@ if (canvas) {
   let shockwaves = [];
   let w = 0, h = 0, dpr = 1;
   let bandAngle = -0.38; // radians, the tilt of the Milky Way band
+  let starGlowSprite = null;
+  let nebulaSprites = {};
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap at 1.5x: canvas pixel work scales with dpr squared, and 2x on a
+    // phone or retina screen was the main source of the reported lag.
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = w * dpr;
@@ -84,6 +88,39 @@ if (canvas) {
     canvas.style.width = w + 'px';
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  // Pre-render glow sprites ONCE to small offscreen canvases. Reusing these
+  // with drawImage is dramatically cheaper than calling createRadialGradient
+  // + fillRect every single frame for every glowing star/nebula, which was
+  // the actual cause of the lag.
+  function buildSprites() {
+    const gc = document.createElement('canvas');
+    const SIZE = 64;
+    gc.width = SIZE; gc.height = SIZE;
+    const gctx = gc.getContext('2d');
+    const grad = gctx.createRadialGradient(SIZE / 2, SIZE / 2, 0, SIZE / 2, SIZE / 2, SIZE / 2);
+    grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    gctx.fillStyle = grad;
+    gctx.fillRect(0, 0, SIZE, SIZE);
+    starGlowSprite = gc;
+
+    nebulaSprites = {};
+    const colors = ['124,92,255', '56,225,255', '200,110,255', '46,139,255'];
+    for (const color of colors) {
+      const nc = document.createElement('canvas');
+      const NSIZE = 320;
+      nc.width = NSIZE; nc.height = NSIZE;
+      const nctx = nc.getContext('2d');
+      const ngrad = nctx.createRadialGradient(NSIZE / 2, NSIZE / 2, 0, NSIZE / 2, NSIZE / 2, NSIZE / 2);
+      ngrad.addColorStop(0, `rgba(${color},0.22)`);
+      ngrad.addColorStop(0.5, `rgba(${color},0.09)`);
+      ngrad.addColorStop(1, 'rgba(0,0,0,0)');
+      nctx.fillStyle = ngrad;
+      nctx.fillRect(0, 0, NSIZE, NSIZE);
+      nebulaSprites[color] = nc;
+    }
   }
 
   function makeStar(bright) {
@@ -108,7 +145,7 @@ if (canvas) {
     // Dense Milky Way band: scatter points along the band's length,
     // offset perpendicular by a gaussian-ish spread so it reads as a
     // soft glowing river of stars crossing the whole screen.
-    const bandCount = Math.min(420, Math.floor((w * h) / 2600));
+    const bandCount = Math.min(240, Math.floor((w * h) / 4500));
     bandStars = Array.from({ length: bandCount }, () => {
       const along = (Math.random() - 0.5) * diag * 1.6;
       const spread = (Math.random() + Math.random() + Math.random() - 1.5) * 90; // gaussian-ish
