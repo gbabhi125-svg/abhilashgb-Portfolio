@@ -172,9 +172,29 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
 .rc-role{color:var(--sub); font-size:14.5px; margin-bottom:24px;}
 
 /* ── SKILLS ── */
-.skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+.marquee-row{
+  overflow:hidden; width:100%; margin-bottom:16px;
+  mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+}
+.marquee-track{display:flex; gap:14px; width:max-content; padding:4px 0;}
+.track-left{animation:scrollLeft 38s linear infinite;}
+.track-right{animation:scrollRight 38s linear infinite;}
+.marquee-row:hover .marquee-track{animation-play-state:paused;}
+@keyframes scrollLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes scrollRight{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+
+.skill-pill{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:7px;
+  background:var(--card); border:1px solid var(--border-2); border-radius:999px;
+  padding:10px 20px; font-size:14px; font-weight:600; color:var(--sub); white-space:nowrap;
+  transition:border-color .2s, color .2s;
+}
+.skill-pill:hover{border-color:var(--cyan); color:var(--text);}
+
+.education-row{display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin-top:40px;}
 .skill-group{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px;}
-.skill-group h4{color:var(--cyan); font-size:13px; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;}
+.skill-group h4{color:var(--cyan); font-size:14px; margin-bottom:8px;}
 .skill-group p{color:var(--sub); font-size:14px;}
 
 /* ── CONTACT ── */
