@@ -83,9 +83,10 @@ if (canvas) {
   let nebulaSprites = {};
 
   function resize() {
-    // Cap at 1.5x: canvas pixel work scales with dpr squared, and 2x on a
-    // phone or retina screen was the main source of the reported lag.
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    // Sprites are pre-rendered once now, so the per-frame cost no longer
+    // scales with dpr the way it used to; full device resolution keeps
+    // the stars and glows crisp on retina and phone screens.
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = window.innerWidth;
     h = window.innerHeight;
     canvas.width = w * dpr;
@@ -119,8 +120,8 @@ if (canvas) {
       nc.width = NSIZE; nc.height = NSIZE;
       const nctx = nc.getContext('2d');
       const ngrad = nctx.createRadialGradient(NSIZE / 2, NSIZE / 2, 0, NSIZE / 2, NSIZE / 2, NSIZE / 2);
-      ngrad.addColorStop(0, `rgba(${color},0.22)`);
-      ngrad.addColorStop(0.5, `rgba(${color},0.09)`);
+      ngrad.addColorStop(0, `rgba(${color},0.4)`);
+      ngrad.addColorStop(0.5, `rgba(${color},0.16)`);
       ngrad.addColorStop(1, 'rgba(0,0,0,0)');
       nctx.fillStyle = ngrad;
       nctx.fillRect(0, 0, NSIZE, NSIZE);
@@ -133,7 +134,7 @@ if (canvas) {
       x: Math.random() * w,
       y: Math.random() * h,
       r: bright ? Math.random() * 1.7 + 1.1 : Math.random() * 1.3 + 0.3,
-      baseAlpha: bright ? Math.random() * 0.35 + 0.55 : Math.random() * 0.45 + 0.2,
+      baseAlpha: bright ? Math.random() * 0.3 + 0.65 : Math.random() * 0.4 + 0.3,
       twinkleSpeed: Math.random() * 0.025 + 0.006,
       twinklePhase: Math.random() * Math.PI * 2,
       vx: (Math.random() - 0.5) * 0.035,
