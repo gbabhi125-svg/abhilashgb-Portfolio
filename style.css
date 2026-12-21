@@ -352,9 +352,3 @@ body.no-scroll{overflow:hidden;}
 .gh-live{display:flex; align-items:center; gap:8px; color:var(--label); font-size:12px; margin-top:8px;}
 .gh-dot{width:7px; height:7px; border-radius:50%; background:#6CF5A6; box-shadow:0 0 8px 2px rgba(108,245,166,.6); animation:ghPulse 1.6s ease-in-out infinite;}
 @keyframes ghPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
-
-/* ── REDUCED MOTION ── */
-@media (prefers-reduced-motion: reduce){
-  .orbit-ring, .planet, .marquee-track, .gh-dot, .boot-lines .cursor{ animation: none !important; }
-  * { scroll-behavior: auto !important; }
-}

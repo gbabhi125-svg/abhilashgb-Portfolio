@@ -350,19 +350,13 @@ if (canvas) {
       return particles.length > 0;
     });
 
-    if (!prefersReducedMotion) requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
   buildSprites();
   resize();
   initField();
-  if (prefersReducedMotion) {
-    // Draw one calm, static frame instead of a perpetual animation loop.
-    nextMeteorAt = Infinity;
-    tick();
-  } else {
-    tick();
-  }
+  tick();
   window.addEventListener('resize', () => { resize(); initField(); });
 }
 
@@ -405,7 +399,7 @@ function initFloaters() {
   }
   loop();
 }
-if (!prefersReducedMotion) initFloaters();
+initFloaters();
 
 // ─────────────────────────────────────────────────────────────────
 // Project deep dive panel: clicking a planet no longer jumps straight
@@ -543,7 +537,7 @@ if (heroSection) {
   let alreadyBooted = false;
   try { alreadyBooted = sessionStorage.getItem('gba_booted') === '1'; } catch (e) {}
 
-  if (prefersReducedMotion || alreadyBooted) {
+  if (alreadyBooted) {
     screen.style.display = 'none';
     return;
   }
