@@ -178,7 +178,7 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
    there. Planets stay clickable, the rest of the ring ignores clicks. */
 .orbit-system.orbit-bg{
   position:absolute; top:0; left:50%; transform:translateX(-50%);
-  margin:0; width:min(100%,900px); max-width:none; height:100%;
+  margin:0; height:auto;
   z-index:0; pointer-events:none; opacity:.85;
 }
 .orbit-system.orbit-bg .planet{ pointer-events:auto; }
