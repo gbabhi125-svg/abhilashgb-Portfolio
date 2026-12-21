@@ -3,34 +3,36 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>GB Abhilash — Full-Stack Developer</title>
-<meta name="description" content="GB Abhilash — Full-Stack Developer & AI Engineer. PubMed-indexed author. PES University MCA."/>
+<title>G B Abhilash — AI Systems &amp; Full-Stack Engineer</title>
+<meta name="description" content="G B Abhilash — AI Systems and Full-Stack Engineer. Peer-reviewed, PubMed-indexed author. PES University MCA, final year, available immediately."/>
 <link rel="stylesheet" href="style.css"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>⚡</text></svg>"/>
 </head>
 <body>
 
-<div class="cursor-dot"></div>
-<div class="cursor-circle"></div>
-<div class="progress-bar"></div>
-<div class="noise"></div>
+<canvas id="bgCanvas"></canvas>
+<div class="progress-bar" id="progressBar"></div>
 
 <!-- ── NAV ── -->
 <nav id="nav">
-  <a href="#hero" class="nav-logo">GBA.init()</a>
+  <a href="#hero" class="nav-logo">gbabhilash<span>.sys</span></a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#research">Research</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
-      <svg class="tt-icon tt-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
-      <svg class="tt-icon tt-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-    <a href="mailto:gbabhi125@gmail.com" class="nav-cta">Hire Me</a>
+    <div class="resume-dropdown">
+      <button class="nav-cta" id="resumeBtn">Resume <span class="caret">▾</span></button>
+      <div class="resume-menu" id="resumeMenu">
+        <a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" download>AI &amp; Full-Stack Engineer</a>
+        <a href="assets/resumes/GB_Abhilash_Resume_Backend.pdf" download>Backend Developer</a>
+        <a href="assets/resumes/GB_Abhilash_Resume_FullStack.pdf" download>Full-Stack Developer</a>
+        <a href="assets/resumes/GB_Abhilash_Resume_DataScientist.pdf" download>Data Scientist</a>
+      </div>
+    </div>
     <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -38,340 +40,184 @@
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#about">About</a>
-  <a href="#projects">Projects</a>
+  <a href="#work">Work</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#research">Research</a>
   <a href="#skills">Skills</a>
-  <a href="#education">Education</a>
   <a href="#contact">Contact</a>
-  <a href="mailto:gbabhi125@gmail.com" class="mm-cta">Hire Me</a>
+  <a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" class="mm-cta" download>Download Resume</a>
 </div>
 
 <!-- ── HERO ── -->
 <section id="hero">
-  <canvas id="heroCanvas" class="hero-canvas"></canvas>
-  <div class="hero-marquee-top">
-    <div class="marquee-track">
-      <span class="marquee-item">Python</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">React.js</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">Flask</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">FastAPI</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">ML Engineer</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">XGBoost</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">D3.js</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">PubMed Author</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">Docker</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">ChromaDB</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">Multi-Agent AI</span><span class="marquee-dot"> · </span>
-      <span class="marquee-item">SHAP</span><span class="marquee-dot"> · </span>
+  <div class="grid-overlay"></div>
+  <div class="hero-inner">
+    <p class="eyebrow mono">AI SYSTEMS &amp; FULL-STACK ENGINEER</p>
+    <h1 class="hero-name">G B ABHILASH</h1>
+    <p class="hero-sub mono">Bengaluru · PES University, MCA (2027) · Available Immediately</p>
+    <p class="hero-tagline">I build the systems that catch failures before they reach a user, then fix themselves.</p>
+
+    <div class="hero-links">
+      <a href="mailto:gbabhi125@gmail.com" class="hl-btn primary">Email Me</a>
+      <a href="https://linkedin.com/in/gb-abhilash-0a8477299" target="_blank" rel="noopener" class="hl-btn">LinkedIn</a>
+      <a href="https://github.com/gbabhi125-svg" target="_blank" rel="noopener" class="hl-btn">GitHub</a>
+      <a href="https://doi.org/10.1016/j.mex.2025.103333" target="_blank" rel="noopener" class="hl-btn">Published Paper</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat-pill"><span class="dot"></span><strong>70/70</strong><small>Trace Diagnosis Benchmark</small></div>
+      <div class="stat-pill"><span class="dot"></span><strong>72k / 8s</strong><small>Go Telemetry Ingest</small></div>
+      <div class="stat-pill"><span class="dot"></span><strong>&lt; 3ms</strong><small>Go L7 WAF Inspection</small></div>
+      <div class="stat-pill"><span class="dot"></span><strong>0.9743 R²</strong><small>Crop Yield Model</small></div>
+      <div class="stat-pill"><span class="dot"></span><strong>PubMed</strong><small>Peer-Reviewed Author</small></div>
     </div>
   </div>
+  <div class="scroll-cue mono">scroll ↓</div>
+</section>
 
-  <div class="hero-content">
-    <div class="hero-text">
-      <div class="hero-eyebrow"><span class="dot"></span>Available for opportunities</div>
-      <h1 class="hero-headline reveal">
-        <span id="typewriter">Full-Stack Developer</span><br/>
-        <span class="outline">GB Abhilash</span>
-      </h1>
-      <p class="hero-desc reveal">
-        I build <strong>AI-powered systems</strong> end to end — from raw data pipelines to deployed
-        full-stack applications. Final-year MCA @ PES University. <strong>PubMed-indexed author</strong>
-        (Elsevier, 2025).
-      </p>
-      <div class="hero-stats-row reveal">
-        <div class="hstat">
-          <div class="hstat-num" data-count="4">4</div>
-          <div class="hstat-label">AI Systems</div>
-        </div>
-        <div class="hstat">
-          <div class="hstat-num" data-count="236449">236K</div>
-          <div class="hstat-label">Records Processed</div>
-        </div>
-        <div class="hstat">
-          <div class="hstat-num" data-count="0.97" data-dec="2">0.97</div>
-          <div class="hstat-label">Best R² Score</div>
-        </div>
-      </div>
-      <div class="hero-cta-row reveal">
-        <a href="#projects" class="btn-lime">View Work</a>
-        <a href="mailto:gbabhi125@gmail.com" class="btn-ghost">Get In Touch</a>
-      </div>
-    </div>
-
-    <div class="laptop-wrap reveal-right" id="laptopWrap">
-      <div class="laptop" id="laptop">
-        <div class="laptop-screen">
-          <div class="laptop-cam"></div>
-          <div class="laptop-topbar">
-            <span class="ldot r"></span><span class="ldot y"></span><span class="ldot g"></span>
-            <span class="laptop-url">gbabhi125-svg.github.io</span>
-          </div>
-          <div class="laptop-slides">
-            <div class="l-slide active" data-slide="0">
-              <div class="l-tag">// About</div>
-              <div class="l-bar" style="width:70%"></div>
-              <div class="l-bar" style="width:45%"></div>
-              <div class="l-bar lime" style="width:55%"></div>
-              <div class="l-row" style="margin-top:6px"><div class="l-chip"></div><div class="l-chip"></div></div>
-            </div>
-            <div class="l-slide" data-slide="1">
-              <div class="l-tag">// Published Paper</div>
-              <div class="l-card">
-                <div class="l-bar lime" style="width:80%"></div>
-                <div class="l-bar" style="width:60%"></div>
-                <div class="l-bar" style="width:40%"></div>
-              </div>
-              <div class="l-bar" style="width:50%;margin-top:4px"></div>
-            </div>
-            <div class="l-slide" data-slide="2">
-              <div class="l-tag">// Projects · 04</div>
-              <div class="l-row"><div class="l-chip"></div><div class="l-chip"></div><div class="l-chip"></div></div>
-              <div class="l-bar lime" style="width:65%;margin-top:4px"></div>
-              <div class="l-bar" style="width:35%"></div>
-            </div>
-          </div>
-        </div>
-        <div class="laptop-base"></div>
-      </div>
-      <div class="laptop-caption">This portfolio, live in 3D</div>
-    </div>
+<!-- ── FEATURED WORK ── -->
+<section id="work">
+  <div class="section-head">
+    <p class="eyebrow mono">FEATURED WORK</p>
+    <h2>Six systems, each measured honestly</h2>
+    <p class="section-sub">Every number below is pulled straight from that project's own repository and its methodology section, including where results fall short. That's the standard here, not a footnote.</p>
   </div>
 
-  <div class="scroll-hint">
-    <div class="scroll-arrow">↓</div>
-    Scroll to explore
+  <div class="bento">
+    <article class="bento-card">
+      <div class="bc-head">
+        <span class="bc-dot c-cyan"></span>
+        <h3>AASE</h3>
+        <span class="bc-tag">Agent Autopsy &amp; Self-Evolution Engine</span>
+      </div>
+      <p class="bc-desc">Detects why an LLM agent failed through deterministic checks and a three-agent debate, then rewrites the agent's own system prompt with no retraining.</p>
+      <div class="bc-metrics">
+        <div><strong>70 / 70</strong><small>controlled diagnosis benchmark</small></div>
+        <div><strong>184 traces</strong><small>Who&amp;When benchmark, ICML 2025</small></div>
+        <div><strong>33% → 100%</strong><small>unseen-task recovery, zero regressions</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/aase" target="_blank" rel="noopener">Code →</a>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <div class="bc-head">
+        <span class="bc-dot c-green"></span>
+        <h3>TelemaStream</h3>
+        <span class="bc-tag">High-Throughput IoT Telemetry Pipeline</span>
+      </div>
+      <p class="bc-desc">A Go ingestion service with deliberate backpressure load shedding, feeding a Lambda-style hot/cold storage split and a live Next.js dashboard.</p>
+      <div class="bc-metrics">
+        <div><strong>72,000 / 8s</strong><small>sensor readings under spike load</small></div>
+        <div><strong>~48k / ~24k</strong><small>accepted vs. shed, memory stayed flat</small></div>
+        <div><strong>Go + Redpanda</strong><small>+ TimescaleDB + MinIO</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/Project-TelemaStream" target="_blank" rel="noopener">Code →</a>
+        <a href="https://telemastream-dashboard.vercel.app" target="_blank" rel="noopener">Live Dashboard →</a>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <div class="bc-head">
+        <span class="bc-dot c-amber"></span>
+        <h3>ZeroL7</h3>
+        <span class="bc-tag">Layer 7 Reverse Proxy &amp; WAF, in Go</span>
+      </div>
+      <p class="bc-desc">No net/http on the hot path: a hand-rolled HTTP/1.1 parser, a dual-pass regex plus structural WAF, and zero-downtime hot config reload.</p>
+      <div class="bc-metrics">
+        <div><strong>&lt; 3.0ms</strong><small>WAF inspection latency budget, tested</small></div>
+        <div><strong>RE2-based</strong><small>regex, immune to ReDoS</small></div>
+        <div><strong>CI-gated</strong><small>blocks live SQLi/XSS before k6 load test</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/ZeroL7" target="_blank" rel="noopener">Code →</a>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <div class="bc-head">
+        <span class="bc-dot c-lime"></span>
+        <h3>AgroSentinel India</h3>
+        <span class="bc-tag">ML Crop-Risk Platform for Indian Farmers</span>
+      </div>
+      <p class="bc-desc">Four trained ML models behind a 12-endpoint Flask API and a full React interface, in six Indian languages.</p>
+      <div class="bc-metrics">
+        <div><strong>0.9743 R²</strong><small>yield prediction, best of 6 algorithms</small></div>
+        <div><strong>99.84%</strong><small>drought-risk classification accuracy</small></div>
+        <div><strong>236,449</strong><small>records, 105 crops, 33 states</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/agro-sentinel-india" target="_blank" rel="noopener">Code →</a>
+        <a href="https://agro-sentinel-india.vercel.app" target="_blank" rel="noopener">Live →</a>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <div class="bc-head">
+        <span class="bc-dot c-purple"></span>
+        <h3>AgriVein</h3>
+        <span class="bc-tag">Groundwater &amp; Borewell Suitability Scanner</span>
+      </div>
+      <p class="bc-desc">Estimates soil moisture, groundwater depth and borewell success from a single GPS pin, built on free public satellite and weather APIs.</p>
+      <div class="bc-metrics">
+        <div><strong>NASA POWER</strong><small>+ Open-Meteo, no paid keys</small></div>
+        <div><strong>Next.js 16</strong><small>React-Leaflet interactive map</small></div>
+        <div><strong>Transparent</strong><small>formula, not a black box</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/AgriVein" target="_blank" rel="noopener">Code →</a>
+        <a href="https://agrivein.vercel.app" target="_blank" rel="noopener">Live →</a>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <div class="bc-head">
+        <span class="bc-dot c-red"></span>
+        <h3>X-UBA</h3>
+        <span class="bc-tag">Insider-Threat / UEBA Detection — MCA Major Project</span>
+      </div>
+      <p class="bc-desc">Fuses four risk signals through a meta-model with SHAP-explained decisions, tested against a 10,000-identity synthetic dataset.</p>
+      <div class="bc-metrics">
+        <div><strong>F1 = 0.882</strong><small>fused risk model vs. 0.862 best single signal</small></div>
+        <div><strong>94.1%</strong><small>anomaly detection accuracy, XGBoost</small></div>
+        <div><strong>74x</strong><small>SHAP explanation fidelity over random features</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/x-uba" target="_blank" rel="noopener">Code →</a>
+        <a href="https://vigilance-ai-theta.vercel.app" target="_blank" rel="noopener">Demo →</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="also-building mono">Also building: <a href="https://github.com/gbabhi125-svg/Reach" target="_blank" rel="noopener">Reach</a> — a waste-collection marketplace connecting generators, kabadiwalas, and recyclers.</p>
+</section>
+
+<!-- ── ARCHITECTURE ── -->
+<section id="architecture">
+  <div class="section-head">
+    <p class="eyebrow mono">HOW THE FLAGSHIP SYSTEMS CONNECT</p>
+    <h2>Self-repair loop, and the telemetry edge</h2>
+  </div>
+  <div class="arch-wrap">
+    <img src="https://raw.githubusercontent.com/gbabhi125-svg/gbabhi125-svg/main/assets/architecture-engine.svg" alt="AASE self-repair loop and TelemaStream plus ZeroL7 edge pipeline" />
   </div>
 </section>
 
-<!-- ── ABOUT ── -->
-<section id="about">
-  <div class="about-left">
-    <div class="sec-tag">About Me</div>
-    <h2 class="about-big reveal">
-      I diagnose,<br/>
-      I build,<br/>
-      <span>I ship.</span>
-    </h2>
-    <p class="about-para reveal"><strong>Diagnose</strong> — I chase the root cause of a failure instead of patching the symptom, and I don't call something fixed until I've proven it under load.</p>
-    <p class="about-para reveal"><strong>Build</strong> — full systems, not slides: data pipelines, trained models, APIs, and the dashboards that put them in front of a real user.</p>
-    <p class="about-para reveal"><strong>Ship</strong> — meaning it runs somewhere I don't control the demo: a paper that made it through peer review, a multi-agent engine deployed across two machines, a platform serving 236K real agricultural records. If it only works on my laptop, it isn't shipped yet.</p>
-    <div class="pub-box reveal">
-      <div class="pub-icon-big">📄</div>
-      <div>
-        <div class="pub-title">Parkinson's Disease Detection using InceptionV3</div>
-        <div class="pub-detail">MethodsX · Elsevier · Vol.14 · April 2025 · PMID 40395929</div>
-        <a href="https://share.google/2bjeFLCHBz6uNBDcw" target="_blank" class="pub-link">Read Published Paper ↗</a>
-      </div>
-    </div>
+<!-- ── RESEARCH ── -->
+<section id="research">
+  <div class="section-head">
+    <p class="eyebrow mono">PUBLISHED RESEARCH</p>
+    <h2>Parkinson's Disease Detection using InceptionV3</h2>
   </div>
-
-  <div class="about-right reveal-right">
-    <div class="info-row"><span class="info-key">Name</span><span class="info-val">GB Abhilash</span></div>
-    <div class="info-row"><span class="info-key">Location</span><span class="info-val">Mysore / Bangalore, KA</span></div>
-    <div class="info-row"><span class="info-key">Education</span><span class="info-val">MCA — PES University</span></div>
-    <div class="info-row"><span class="info-key">SRN</span><span class="info-val">PES1PG25CA064</span></div>
-    <div class="info-row"><span class="info-key">Email</span><span class="info-val">gbabhi125@gmail.com</span></div>
-    <div class="info-row"><span class="info-key">Phone</span><span class="info-val">8792231251</span></div>
-    <div class="info-row"><span class="info-key">GitHub</span><span class="info-val">gbabhi125-svg</span></div>
-    <div class="info-row">
-      <span class="info-key">Published</span>
-      <span class="info-val" style="color:var(--accent2)">PubMed Indexed ✓</span>
-    </div>
-  </div>
-</section>
-
-<!-- ── PROJECTS ── -->
-<section id="projects">
-  <div class="section-header">
-    <div>
-      <div class="sec-tag-sm">Projects</div>
-      <h2 class="section-title reveal">Selected Work</h2>
-    </div>
-    <div class="section-count reveal">04</div>
-  </div>
-
-  <!-- AASE — Featured -->
-  <div class="project-featured reveal">
-    <div class="project-preview">
-      <div class="project-preview-inner">
-        <div class="project-preview-bar">
-          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-        </div>
-        <div class="preview-content">
-          <div class="preview-line" style="width:70%"></div>
-          <div class="preview-line short"></div>
-          <div class="preview-line lime"></div>
-          <div class="preview-line" style="width:80%"></div>
-          <div class="preview-metrics">
-            <div class="pm"><div class="pm-num">70/70</div><div class="pm-lbl">Accuracy</div></div>
-            <div class="pm"><div class="pm-num">5</div><div class="pm-lbl">Agents</div></div>
-            <div class="pm"><div class="pm-num">1234</div><div class="pm-lbl">Traces</div></div>
-          </div>
-          <div class="preview-line" style="width:55%;margin-top:8px"></div>
-          <div class="preview-line short"></div>
-        </div>
-      </div>
-      <div class="project-preview-glow"></div>
-    </div>
-
-    <div class="project-info">
-      <div class="proj-num">01 / 04</div>
-      <div class="proj-type">// Agentic AI · Multi-Agent System</div>
-      <div class="proj-name">AASE</div>
-      <div class="proj-sub">Agent Autopsy & Self-Evolution Engine</div>
-
-      <div class="proj-metrics">
-        <div class="metric-badge">
-          <div class="mb-val" data-count="1234">1,234</div>
-          <div class="mb-lbl">Labelled Traces</div>
-        </div>
-        <div class="metric-badge">
-          <div class="mb-val">70/70</div>
-          <div class="mb-lbl">Controlled Score</div>
-        </div>
-        <div class="metric-badge">
-          <div class="mb-val">5</div>
-          <div class="mb-lbl">AI Agents</div>
-        </div>
-      </div>
-
-      <ul class="proj-highlights">
-        <li>Wraps any LLM agent in <strong>one line of code</strong> — no retraining required</li>
-        <li>Three agents <strong>debate the failure</strong> adversarially before Coroner rules</li>
-        <li>Repair generalised from 1 failure to <strong>4 unseen tasks</strong> with zero regressions</li>
-        <li>Evaluated against <strong>ICML 2025 Who&When benchmark</strong> — reported real range</li>
-        <li>Distributed across <strong>2 machines over HTTP</strong> with live operator console</li>
-      </ul>
-
-      <div class="proj-stack">
-        <span class="stag">Python</span>
-        <span class="stag">FastAPI</span>
-        <span class="stag">ChromaDB</span>
-        <span class="stag">sentence-transformers</span>
-        <span class="stag">Groq</span>
-        <span class="stag">Gemini</span>
-        <span class="stag">SSE</span>
-      </div>
-
-      <div class="proj-links">
-        <a href="https://github.com/gbabhi125-svg/aase" target="_blank" class="plink">↗ GitHub</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Grid: AgroSentinel + Vigilance + REACH -->
-  <div class="projects-row">
-
-    <!-- AgroSentinel -->
-    <div class="project-card-sm reveal-left">
-      <div class="card-num">02 / 04</div>
-      <div class="card-type">// ML · Full-Stack · Python</div>
-      <div class="card-name">AgroSentinel India</div>
-      <div class="card-sub">Agricultural Risk Intelligence Platform</div>
-      <div class="card-metrics">
-        <div class="cm">
-          <div class="cm-val" data-count="236449">236K</div>
-          <div class="cm-lbl">Records</div>
-        </div>
-        <div class="cm">
-          <div class="cm-val" data-count="0.97" data-dec="2">0.97</div>
-          <div class="cm-lbl">R² Score</div>
-        </div>
-        <div class="cm">
-          <div class="cm-val">99.8%</div>
-          <div class="cm-lbl">Drought Acc</div>
-        </div>
-      </div>
-      <div class="card-desc">
-        Consolidated 3 Indian government datasets into 236,449 records across 105 crops
-        and 33 states. Benchmarked 6 ML algorithms per task. 12-endpoint Flask API with
-        live Agmarknet prices + Open-Meteo weather. React dashboard with SHAP, 6 languages, PDF export.
-      </div>
-      <div class="card-stack">
-        <span class="stag">Python</span><span class="stag">Flask</span>
-        <span class="stag">React</span><span class="stag">XGBoost</span>
-        <span class="stag">SHAP</span><span class="stag">Docker</span>
-      </div>
-      <div class="proj-links">
-        <a href="https://github.com/gbabhi125-svg/agro-sentinel-india" target="_blank" class="plink">↗ GitHub</a>
-      </div>
-    </div>
-
-    <!-- Vigilance AI (upgraded with UEBA identity-risk modules) -->
-    <div class="project-card-sm reveal">
-      <span class="status-badge upgraded">Upgraded</span>
-      <div class="card-num">03 / 04</div>
-      <div class="card-type">// Cybersecurity · Identity & Access · UEBA</div>
-      <div class="card-name">Vigilance AI</div>
-      <div class="card-sub">Identity Risk & Blast-Radius Intelligence Engine</div>
-      <div class="card-metrics">
-        <div class="cm">
-          <div class="cm-val" data-count="10000">10K</div>
-          <div class="cm-lbl">Identities</div>
-        </div>
-        <div class="cm">
-          <div class="cm-val" data-count="15">15</div>
-          <div class="cm-lbl">ML Modules</div>
-        </div>
-        <div class="cm">
-          <div class="cm-val" data-count="0.693" data-dec="3">0.693</div>
-          <div class="cm-lbl">Blast-Radius Corr.</div>
-        </div>
-      </div>
-      <div class="card-desc">
-        Started as a Société Générale hackathon build scoring blast radius across AD, AWS IAM, Okta,
-        Salesforce & GCP. Upgraded since into a full identity-risk engine — 15 interlocking modules
-        spanning anomaly detection, risk classification, unsupervised clustering, temporal trend
-        tracking, counterfactual risk reduction, and GDPR/NIST compliance mapping across 10,000 identities.
-      </div>
-      <div class="card-stack">
-        <span class="stag">Python</span><span class="stag">Flask</span>
-        <span class="stag">D3.js</span><span class="stag">scikit-learn</span>
-        <span class="stag">NetworkX</span><span class="stag">SHAP</span>
-      </div>
-      <div class="proj-links">
-        <a href="https://github.com/gbabhi125-svg/vigilance-ai" target="_blank" class="plink">↗ GitHub</a>
-      </div>
-    </div>
-
-    <!-- REACH -->
-    <div class="project-card-sm reveal-right">
-      <span class="status-badge new">New</span>
-      <div class="card-num">04 / 04</div>
-      <div class="card-type">// Full-Stack · Social Impact · Waste-Tech</div>
-      <div class="card-name">REACH</div>
-      <div class="card-sub">Fair-Price Platform for Informal Waste Collection</div>
-      <div class="card-metrics">
-        <div class="cm">
-          <div class="cm-val">4</div>
-          <div class="cm-lbl">Material Tiers</div>
-        </div>
-        <div class="cm">
-          <div class="cm-val">2</div>
-          <div class="cm-lbl">GST Slabs</div>
-        </div>
-        <div class="cm">
-          <div class="cm-val">Live</div>
-          <div class="cm-lbl">Pricing Engine</div>
-        </div>
-      </div>
-      <div class="card-desc">
-        A pricing and quota platform that connects waste pickers and kabadiwalas directly
-        to corporate and municipal buyers, replacing exploitative middleman pricing with transparent,
-        auditable rates. A <strong>pricing service</strong> computes real-time per-kg rates across
-        plastic, metal, paper and e-waste, calibrated against city-level reference data. A
-        <strong>quota engine</strong> tracks weight thresholds per material and routes surplus to the
-        right buyer — bulk recycler vs. local dealer — instead of just the nearest one. Invoicing is
-        <strong>GST-slab aware</strong>, reflecting the September 2025 revision (18% on metal/plastic/rubber
-        scrap, 5% on paper). Built to give informal collectors a documented transaction history they
-        can eventually use for microloans or insurance eligibility.
-      </div>
-      <div class="card-stack">
-        <span class="stag">Python</span><span class="stag">Flask</span>
-        <span class="stag">PostgreSQL</span><span class="stag">REST API</span>
-      </div>
-      <div class="proj-links">
-        <span class="plink disabled">Private repo — on request</span>
+  <div class="research-card">
+    <div class="rc-left">
+      <p class="rc-journal">MethodsX, Elsevier · Vol. 14 · 2025</p>
+      <p class="rc-authors">Shanthappa, Bayari, <strong>G.B. Abhilash</strong>, Gokul, Ashish</p>
+      <p class="rc-role">Co-authored as one of five; owned the CNN architecture, training pipeline and results analysis.</p>
+      <div class="rc-links">
+        <a href="https://doi.org/10.1016/j.mex.2025.103333" target="_blank" rel="noopener" class="hl-btn primary">DOI: 10.1016/j.mex.2025.103333</a>
       </div>
     </div>
   </div>
@@ -379,146 +225,62 @@
 
 <!-- ── SKILLS ── -->
 <section id="skills">
-  <div class="section-header">
-    <div>
-      <div class="sec-tag-sm">Skills</div>
-      <h2 class="section-title reveal">Tech Stack</h2>
-    </div>
+  <div class="section-head">
+    <p class="eyebrow mono">TECHNICAL SKILLS</p>
+    <h2>What I build with</h2>
   </div>
-
   <div class="skills-grid">
-    <div class="skill-block reveal">
-      <div class="sb-title">Languages</div>
-      <div class="sb-tags">
-        <span class="stag-block hot">Python</span>
-        <span class="stag-block hot">JavaScript</span>
-        <span class="stag-block">Java</span>
-        <span class="stag-block">SQL</span>
-        <span class="stag-block">HTML/CSS</span>
-      </div>
+    <div class="skill-group">
+      <h4>Languages</h4>
+      <p>Go, Python, TypeScript, JavaScript, Java, SQL, HTML/CSS</p>
     </div>
-    <div class="skill-block wide reveal">
-      <div class="sb-title">ML / AI</div>
-      <div class="sb-tags">
-        <span class="stag-block hot">scikit-learn</span>
-        <span class="stag-block hot">XGBoost</span>
-        <span class="stag-block hot">SHAP</span>
-        <span class="stag-block">TensorFlow</span>
-        <span class="stag-block hot">LangChain</span>
-        <span class="stag-block">ChromaDB</span>
-        <span class="stag-block">Groq</span>
-        <span class="stag-block">Gemini</span>
-        <span class="stag-block">Pandas</span>
-        <span class="stag-block">NumPy</span>
-      </div>
+    <div class="skill-group">
+      <h4>Backend &amp; Systems</h4>
+      <p>FastAPI, Flask, Node.js, REST APIs, Microservices, WebSockets, TCP/HTTP internals, Concurrency, PostgreSQL, TimescaleDB, MongoDB</p>
     </div>
-    <div class="skill-block reveal">
-      <div class="sb-title">Backend</div>
-      <div class="sb-tags">
-        <span class="stag-block hot">Flask</span>
-        <span class="stag-block hot">FastAPI</span>
-        <span class="stag-block">REST API</span>
-        <span class="stag-block">SSE</span>
-        <span class="stag-block">PostgreSQL</span>
-        <span class="stag-block">MongoDB</span>
-      </div>
+    <div class="skill-group">
+      <h4>Infra / DevOps</h4>
+      <p>Docker, Terraform, Redpanda (Kafka API), MinIO (S3), Prometheus, OpenTelemetry, CI/CD, Git, GitHub, Linux, Vercel, Render</p>
     </div>
-    <div class="skill-block reveal">
-      <div class="sb-title">Frontend</div>
-      <div class="sb-tags">
-        <span class="stag-block hot">React.js</span>
-        <span class="stag-block hot">D3.js</span>
-        <span class="stag-block">Chart.js</span>
-        <span class="stag-block">framer-motion</span>
-        <span class="stag-block">Bootstrap</span>
-        <span class="stag-block">HTML5 Canvas</span>
-      </div>
+    <div class="skill-group">
+      <h4>Frontend</h4>
+      <p>React.js, Next.js, TypeScript, D3.js, Chart.js, React-Leaflet, responsive &amp; dark-mode UI, i18n</p>
     </div>
-    <div class="skill-block reveal">
-      <div class="sb-title">Tools / DevOps</div>
-      <div class="sb-tags">
-        <span class="stag-block hot">Git / GitHub</span>
-        <span class="stag-block">Docker</span>
-        <span class="stag-block">Jupyter</span>
-        <span class="stag-block">Render</span>
-        <span class="stag-block">Vercel</span>
-      </div>
+    <div class="skill-group">
+      <h4>AI / ML</h4>
+      <p>scikit-learn, XGBoost, TensorFlow, Pandas, NumPy, SHAP, LangChain, ChromaDB, Groq &amp; Gemini APIs, Claude Code</p>
     </div>
-    <div class="skill-block full reveal">
-      <div class="sb-title">Currently Learning</div>
-      <div class="sb-tags">
-        <span class="stag-block">Next.js</span>
-        <span class="stag-block">TypeScript</span>
-        <span class="stag-block">NLP</span>
-        <span class="stag-block">Computer Vision</span>
-        <span class="stag-block">Deep Learning</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── EDUCATION ── -->
-<section id="education">
-  <div class="section-header">
-    <div>
-      <div class="sec-tag-sm">Education</div>
-      <h2 class="section-title reveal">Academic Background</h2>
-    </div>
-  </div>
-
-  <div class="edu-row">
-    <div class="edu-card reveal-left">
-      <div class="edu-watermark">MCA</div>
-      <div class="edu-year">2024 — 2026</div>
-      <div class="edu-degree">Master of Computer Applications</div>
-      <div class="edu-school">PES University, Bengaluru</div>
-      <div class="edu-detail">
-        Algorithm Design & Analysis · AI & ML ·
-        Scalable Data Processing · Web Application Frameworks ·
-        NLP · Computer Vision · Deep Learning & Intelligent Systems
-      </div>
-    </div>
-    <div class="edu-card reveal-right">
-      <div class="edu-watermark">BCA</div>
-      <div class="edu-year">2021 — 2024</div>
-      <div class="edu-degree">Bachelor of Computer Applications</div>
-      <div class="edu-school">Amrita Vishwa Vidyapeetham, Mysore</div>
-      <div class="edu-detail">
-        Final-year research extended into a
-        PubMed-indexed publication in MethodsX (Elsevier, April 2025) —
-        one of the very few undergraduates to achieve this.
-      </div>
+    <div class="skill-group">
+      <h4>Education</h4>
+      <p>MCA, PES University, Bengaluru (2025–2027, final year, available now)<br/>BCA, Amrita Vishwa Vidyapeetham, Mysuru (2022–2025)</p>
     </div>
   </div>
 </section>
 
 <!-- ── CONTACT ── -->
 <section id="contact">
-  <div class="contact-bg-text">HIRE ME</div>
-  <div class="contact-tag">Get In Touch</div>
-  <h2 class="contact-big reveal">
-    Let's build<br/>
-    something <span class="lime">great.</span>
-  </h2>
-  <p class="contact-sub reveal">
-    Open to Software Engineer · ML Engineer · Full-Stack Developer · AI Developer roles
-  </p>
-  <div class="contact-links reveal">
-    <a href="mailto:gbabhi125@gmail.com" class="clink">📧 gbabhi125@gmail.com</a>
-    <a href="https://github.com/gbabhi125-svg" target="_blank" class="clink">🐙 GitHub</a>
-    <a href="tel:8792231251" class="clink">📞 8792231251</a>
+  <div class="section-head">
+    <p class="eyebrow mono">GET IN TOUCH</p>
+    <h2>Available immediately, remote or Bengaluru</h2>
+    <p class="section-sub">Final-year MCA student open to backend, AI/ML, and systems engineering roles.</p>
+  </div>
+  <div class="hero-links" style="justify-content:center">
+    <a href="mailto:gbabhi125@gmail.com" class="hl-btn primary">gbabhi125@gmail.com</a>
+    <a href="https://linkedin.com/in/gb-abhilash-0a8477299" target="_blank" rel="noopener" class="hl-btn">LinkedIn</a>
+    <a href="https://github.com/gbabhi125-svg" target="_blank" rel="noopener" class="hl-btn">GitHub</a>
+  </div>
+  <div class="resume-grid">
+    <a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" download class="resume-card">AI &amp; Full-Stack Engineer<small>General resume</small></a>
+    <a href="assets/resumes/GB_Abhilash_Resume_Backend.pdf" download class="resume-card">Backend Developer<small>Go &amp; Python systems</small></a>
+    <a href="assets/resumes/GB_Abhilash_Resume_FullStack.pdf" download class="resume-card">Full-Stack Developer<small>React, Next.js, Python</small></a>
+    <a href="assets/resumes/GB_Abhilash_Resume_DataScientist.pdf" download class="resume-card">Data Scientist<small>Python, ML, benchmarking</small></a>
   </div>
 </section>
 
-<!-- ── FOOTER ── -->
 <footer>
-  <div class="footer-l">© 2026 <span>GB Abhilash</span> · Full-Stack Developer</div>
-  <div class="footer-r">Mysore / Bangalore · PES University MCA</div>
+  <p class="mono">Built by G B Abhilash · 2026</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
