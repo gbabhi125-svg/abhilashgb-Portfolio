@@ -157,7 +157,7 @@ if (canvas) {
     });
 
     // Looser scattered background field, sparser
-    const fieldCount = Math.min(110, Math.floor((w * h) / 13000));
+    const fieldCount = Math.min(70, Math.floor((w * h) / 18000));
     fieldStars = Array.from({ length: fieldCount }, () => makeStar(Math.random() > 0.85));
 
     nebulae = Array.from({ length: 5 }, (_, i) => {
@@ -210,12 +210,12 @@ if (canvas) {
       n.phase += n.drift * 0.012;
       const ox = Math.sin(n.phase) * 35 + offX;
       const oy = Math.cos(n.phase * 0.8) * 24 + offY;
-      const grad = ctx.createRadialGradient(n.x + ox, n.y + oy, 0, n.x + ox, n.y + oy, n.r);
-      grad.addColorStop(0, `rgba(${n.color},0.10)`);
-      grad.addColorStop(0.5, `rgba(${n.color},0.04)`);
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      const sprite = nebulaSprites[n.color];
+      if (!sprite) continue;
+      const d = n.r * 2;
+      // drawImage of a pre-baked sprite instead of createRadialGradient +
+      // a full-canvas fillRect every frame: same look, a fraction of the cost.
+      ctx.drawImage(sprite, n.x + ox - n.r, n.y + oy - n.r, d, d);
     }
   }
 
@@ -223,14 +223,11 @@ if (canvas) {
     const sx = s.x + offX, sy = s.y + offY;
     const twinkle = Math.sin(frame * s.twinkleSpeed + s.twinklePhase) * 0.35;
     const alpha = Math.max(0.04, s.baseAlpha + twinkle);
-    if (s.glow) {
-      const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, s.r * 6);
-      g.addColorStop(0, `rgba(255,255,255,${alpha * 0.5})`);
-      g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(sx, sy, s.r * 6, 0, Math.PI * 2);
-      ctx.fill();
+    if (s.glow && starGlowSprite) {
+      const gr = s.r * 6;
+      ctx.globalAlpha = alpha * 0.5;
+      ctx.drawImage(starGlowSprite, sx - gr, sy - gr, gr * 2, gr * 2);
+      ctx.globalAlpha = 1;
     }
     ctx.beginPath();
     ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
@@ -351,6 +348,7 @@ if (canvas) {
     requestAnimationFrame(tick);
   }
 
+  buildSprites();
   resize();
   initField();
   tick();
