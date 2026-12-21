@@ -624,6 +624,9 @@ if (heroSection) {
   let active = 0;
   let filtered = COMMANDS;
 
+  // Rebuilds the DOM list. Only called when the filtered set actually
+  // changes (typing, opening) so a stray mouseenter never replaces the
+  // very element the mouse is already over mid click.
   function render() {
     list.innerHTML = '';
     if (!filtered.length) {
@@ -633,10 +636,20 @@ if (heroSection) {
     filtered.forEach((c, idx) => {
       const li = document.createElement('li');
       li.className = 'cmd-item' + (idx === active ? ' active' : '');
+      li.dataset.idx = String(idx);
       li.innerHTML = `<span>${c.label}</span><span class="ci-tag">${c.tag}</span>`;
-      li.addEventListener('mouseenter', () => { active = idx; render(); });
-      li.addEventListener('click', () => runActive());
+      li.addEventListener('mouseenter', () => setActive(idx));
+      li.addEventListener('click', () => { active = idx; runActive(); });
       list.appendChild(li);
+    });
+  }
+
+  // Cheap update for keyboard/hover navigation: just toggles the
+  // active class on existing nodes, no re-render.
+  function setActive(idx) {
+    active = idx;
+    list.querySelectorAll('.cmd-item').forEach(li => {
+      li.classList.toggle('active', Number(li.dataset.idx) === active);
     });
   }
 
@@ -682,8 +695,8 @@ if (heroSection) {
     if (!overlay.classList.contains('open')) return;
 
     if (e.key === 'Escape') { close(); }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, filtered.length - 1); render(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(active + 1, filtered.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(active - 1, 0)); }
     else if (e.key === 'Enter') { e.preventDefault(); runActive(); }
   });
 
