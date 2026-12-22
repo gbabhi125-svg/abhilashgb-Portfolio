@@ -448,7 +448,7 @@ const PROJECT_DETAILS = {
   hotelai: {
     title: 'Hotel Receptionist Voice Agent', sub: 'Voice NLU Engine + Serverless Neural TTS Pipeline',
     desc: "A keyword/slot intent engine driving a multi-stage booking and complaint state machine, built on the Web Speech API for recognition and a Vercel serverless function that proxies Deepgram's Flux neural TTS so the API key never reaches the client. Swapping the hotel/resort config re-keys pricing, amenities and the active FAQ set at runtime.",
-    metrics: [['8/10 languages', 'native Deepgram neural voices, Indic + English'], ['Hotel \u21c4 Resort', 'one config swap re-keys pricing, amenities, FAQ set'], ['38 intents', 'FAQ + booking/complaint state machine, GST pricing']],
+    metrics: [['Neural TTS', 'Deepgram Flux voices, English + Indic languages'], ['Hotel \u21c4 Resort', 'one config swap re-keys pricing, amenities, FAQ set'], ['38 intents', 'FAQ + booking/complaint state machine, GST pricing']],
     links: [['Code →', 'https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent'], ['Live →', 'https://hotel-receptionist-voice-agent.vercel.app']]
   },
   taskforge: {
