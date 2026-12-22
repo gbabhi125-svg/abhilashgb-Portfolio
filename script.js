@@ -446,9 +446,9 @@ const PROJECT_DETAILS = {
     links: [['Code →', 'https://github.com/gbabhi125-svg/x-uba'], ['Demo →', 'https://vigilance-ai-theta.vercel.app']]
   },
   hotelai: {
-    title: 'Hotel Receptionist Voice Agent', sub: 'Voice-Driven Front-Desk Demo, Internship Assignment',
-    desc: "A single-page voice receptionist built for an internship take-home: talk to it like a real front desk, and it answers on bookings, rates, amenities and local logistics for an Indian hotel or resort, switching vocabulary and pricing to match whichever property type you set.",
-    metrics: [['Web Speech API', 'live mic input, spoken replies, no backend'], ['Hotel / Resort toggle', 'amenities & copy adapt per property type'], ['30+ intents', 'bookings, GST, cancellation, local pickup, more']],
+    title: 'Hotel Receptionist Voice Agent', sub: 'Multilingual Voice Front Desk for Hotels & Resorts',
+    desc: "A single-page voice agent for the Indian hospitality market: talk to it like a real front desk and it handles bookings, rates, amenities and local logistics, speaking and listening in 10 languages and switching its vocabulary and pricing to match whichever hotel or resort you configure it for.",
+    metrics: [['10 languages', 'speech in and out, Indic + English'], ['Hotel / Resort toggle', 'amenities & copy adapt per property type'], ['35+ intents', 'bookings, GST, cancellation, local pickup, more']],
     links: [['Code →', 'https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent'], ['Live →', 'https://hotel-receptionist-voice-agent.vercel.app']]
   },
   taskforge: {
