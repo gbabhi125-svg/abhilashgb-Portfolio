@@ -446,9 +446,9 @@ const PROJECT_DETAILS = {
     links: [['Code →', 'https://github.com/gbabhi125-svg/x-uba'], ['Demo →', 'https://vigilance-ai-theta.vercel.app']]
   },
   hotelai: {
-    title: 'Hotel Receptionist Voice Agent', sub: 'Voice NLU Engine + Serverless Neural TTS Pipeline',
-    desc: "A keyword/slot intent engine driving a multi-stage booking and complaint state machine, built on the Web Speech API for recognition and a Vercel serverless function that proxies Deepgram's Flux neural TTS so the API key never reaches the client. Swapping the hotel/resort config re-keys pricing, amenities and the active FAQ set at runtime.",
-    metrics: [['Neural TTS', 'Deepgram Flux voices, English + Indic languages'], ['Hotel \u21c4 Resort', 'one config swap re-keys pricing, amenities, FAQ set'], ['38 intents', 'FAQ + booking/complaint state machine, GST pricing']],
+    title: 'Hotel Receptionist Voice Agent', sub: 'Real-Time Voice Agent, English + Hindi',
+    desc: "A hotel front desk you can actually call. The browser streams microphone audio over one WebSocket to a relay on Vercel, which holds the API key and connects to Deepgram's Voice Agent: Flux for listening and turn-taking, Gemini 3.5 Flash-Lite for the conversation, Cartesia Sonic 3.6 for an Indian voice. Facts a model gets wrong are handled in code. Opening status is computed from the clock, and numbers are spelled out before speech so the bilingual voice doesn't read an English \"11 PM\" in Hindi. A dropped call reconnects with its history.",
+    metrics: [['~0.8s', 'median reply, 58 turns in scripted test calls'], ['English + Hindi', "answers in the language of the guest's last question"], ['Hands-free', 'turn-taking and interruptions, no push-to-talk']],
     links: [['Code →', 'https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent'], ['Live →', 'https://hotel-receptionist-voice-agent.vercel.app']]
   },
   taskforge: {
@@ -490,7 +490,7 @@ if (projPanelClose) {
 const SKILL_CATEGORIES = {
   languages: { title: 'Languages', list: 'Go, Python, TypeScript, JavaScript, Java, SQL, HTML/CSS' },
   backend: { title: 'Backend & Systems', list: 'FastAPI, Flask, Node.js, REST APIs, Microservices, WebSockets, PostgreSQL, TimescaleDB, MongoDB' },
-  aiml: { title: 'AI / ML', list: 'scikit-learn, XGBoost, TensorFlow, Pandas, NumPy, SHAP, LangChain, ChromaDB, Groq & Gemini APIs' },
+  aiml: { title: 'AI / ML', list: 'scikit-learn, XGBoost, TensorFlow, Pandas, NumPy, SHAP, LangChain, ChromaDB, Groq & Gemini APIs, voice agents (Deepgram, Cartesia)' },
   frontend: { title: 'Frontend', list: 'React.js, Next.js, D3.js, Chart.js, React-Leaflet, responsive & dark-mode UI' },
   infra: { title: 'Infra / DevOps', list: 'Docker, Terraform, Redpanda (Kafka API), MinIO (S3), Prometheus, OpenTelemetry, CI/CD, Git, GitHub, Linux, Vercel, Render' }
 };
