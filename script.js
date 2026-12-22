@@ -455,7 +455,7 @@ const PROJECT_DETAILS = {
     title: 'TaskForge', sub: 'Automated RLVR Task-Curation Pipeline',
     desc: 'Verifies a golden solution passes its own tests, samples a target model\u2019s attempts pass@k in an isolated subprocess, keeps only tasks the target fails, and dedupes near-identical problems by both wording and solution shape.',
     metrics: [['18 \u2192 15', 'seed tasks curated and kept, latest run'], ['RLIMIT_CPU / _AS', 'sandboxed subprocess with real resource caps'], ['17 tests', 'sandbox containment, dedupe, mutator genericity']],
-    links: [['Code →', 'https://github.com/gbabhi125-svg/task-forge'], ['Live →', 'https://task-forge.vercel.app']]
+    links: [['Code →', 'https://github.com/gbabhi125-svg/task-forge'], ['Live →', 'https://task-forge-gbabhi125-svgs-projects.vercel.app']]
   }
 };
 
