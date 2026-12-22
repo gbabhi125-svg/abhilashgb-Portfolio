@@ -304,11 +304,12 @@
         <h3>TaskForge</h3>
         <span class="bc-tag">Automated RLVR Task-Curation Pipeline</span>
       </div>
-      <p class="bc-desc">Verifies a golden solution, samples a target model's attempts (pass@k) in a sandboxed subprocess, keeps only tasks the target fails, and dedupes near-identical problems by wording and solution shape.</p>
+      <p class="bc-desc">Verifies a golden solution, samples a target model's attempts (pass@k) in a sandboxed subprocess, keeps only tasks the target fails, and dedupes near-identical problems by wording and solution shape. Four interchangeable target-model providers behind one interface, and a showcase page that runs the pipeline in your own browser instead of on a server.</p>
       <div class="bc-metrics">
         <div><strong>18 → 15</strong><small>seed tasks curated and kept, latest run</small></div>
         <div><strong>RLIMIT_CPU / _AS</strong><small>sandboxed subprocess, not just a timeout</small></div>
-        <div><strong>17 tests</strong><small>containment, dedupe, mutator genericity</small></div>
+        <div><strong>Runs in-browser</strong><small>Pyodide WebAssembly — no backend executing untrusted code</small></div>
+        <div><strong>28 tests</strong><small>containment, dedupe, browser/CLI verdict parity</small></div>
       </div>
       <div class="bc-links">
         <a href="https://github.com/gbabhi125-svg/task-forge" target="_blank" rel="noopener">Code →</a>
