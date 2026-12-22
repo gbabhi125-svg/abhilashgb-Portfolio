@@ -444,6 +444,12 @@ const PROJECT_DETAILS = {
     desc: 'Fuses four risk signals through a meta-model with SHAP-explained decisions, tested against a 10,000-identity synthetic dataset.',
     metrics: [['F1 = 0.882', 'fused risk model vs. 0.862 best single signal'], ['94.1%', 'anomaly detection accuracy, XGBoost'], ['74x', 'SHAP explanation fidelity over random features']],
     links: [['Code →', 'https://github.com/gbabhi125-svg/x-uba'], ['Demo →', 'https://vigilance-ai-theta.vercel.app']]
+  },
+  hotelai: {
+    title: 'Hotel Receptionist Voice Agent', sub: 'Voice-Driven Front-Desk Demo, Internship Assignment',
+    desc: "A single-page voice receptionist built for an internship take-home: talk to it like a real front desk, and it answers on bookings, rates, amenities and local logistics for an Indian hotel or resort, switching vocabulary and pricing to match whichever property type you set.",
+    metrics: [['Web Speech API', 'live mic input, spoken replies, no backend'], ['Hotel / Resort toggle', 'amenities & copy adapt per property type'], ['30+ intents', 'bookings, GST, cancellation, local pickup, more']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent'], ['Live →', 'https://hotel-receptionist-voice-agent.vercel.app']]
   }
 };
 
@@ -549,7 +555,7 @@ if (heroSection) {
   const LINES = [
     '> initializing gbabhilash.sys',
     '> loading modules: aase, telemastream, zerol7',
-    '> loading modules: agrosentinel, agrivein, x-uba',
+    '> loading modules: agrosentinel, agrivein, x-uba, hotelai',
     '> calibrating orbit mechanics',
     '> rendering galaxy',
     '> status: ready'
@@ -610,6 +616,7 @@ if (heroSection) {
     { label: 'Open AgroSentinel India', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('agrosentinel'), 250); } },
     { label: 'Open AgriVein', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('agrivein'), 250); } },
     { label: 'Open X-UBA', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('xuba'), 250); } },
+    { label: 'Open Hotel Receptionist Voice Agent', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('hotelai'), 250); } },
     { label: 'Open GitHub profile', tag: 'link', action: () => window.open('https://github.com/gbabhi125-svg', '_blank', 'noopener') },
     { label: 'Open LinkedIn', tag: 'link', action: () => window.open('https://linkedin.com/in/gb-abhilash-0a8477299', '_blank', 'noopener') },
     { label: 'Email me', tag: 'link', action: () => { window.location.href = 'mailto:gbabhi125@gmail.com'; } },

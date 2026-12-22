@@ -141,6 +141,7 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
 .c-lime{background:var(--lime); color:var(--lime);}
 .c-purple{background:var(--purple); color:var(--purple);}
 .c-red{background:var(--red); color:var(--red);}
+.c-blue{background:var(--blue); color:var(--blue);}
 .bc-head h3{font-family:ui-monospace,monospace; font-size:19px; font-weight:800;}
 .bc-tag{color:var(--label); font-size:12.5px;}
 .bc-desc{color:var(--sub); font-size:14.5px; margin-bottom:18px;}
