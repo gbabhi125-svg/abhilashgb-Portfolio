@@ -446,9 +446,9 @@ const PROJECT_DETAILS = {
     links: [['Code →', 'https://github.com/gbabhi125-svg/x-uba'], ['Demo →', 'https://vigilance-ai-theta.vercel.app']]
   },
   hotelai: {
-    title: 'Hotel Receptionist Voice Agent', sub: 'Multilingual Voice Front Desk for Hotels & Resorts',
-    desc: "A single-page voice agent for the Indian hospitality market: talk to it like a real front desk and it handles bookings, rates, amenities and local logistics, speaking and listening in 10 languages and switching its vocabulary and pricing to match whichever hotel or resort you configure it for.",
-    metrics: [['10 languages', 'speech in and out, Indic + English'], ['Hotel / Resort toggle', 'amenities & copy adapt per property type'], ['35+ intents', 'bookings, GST, cancellation, local pickup, more']],
+    title: 'Hotel Receptionist Voice Agent', sub: 'Voice NLU Engine + Serverless Neural TTS Pipeline',
+    desc: "A keyword/slot intent engine driving a multi-stage booking and complaint state machine, built on the Web Speech API for recognition and a Vercel serverless function that proxies Deepgram's Flux neural TTS so the API key never reaches the client. Swapping the hotel/resort config re-keys pricing, amenities and the active FAQ set at runtime.",
+    metrics: [['8/10 languages', 'native Deepgram neural voices, Indic + English'], ['Hotel \u21c4 Resort', 'one config swap re-keys pricing, amenities, FAQ set'], ['38 intents', 'FAQ + booking/complaint state machine, GST pricing']],
     links: [['Code →', 'https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent'], ['Live →', 'https://hotel-receptionist-voice-agent.vercel.app']]
   },
   taskforge: {
