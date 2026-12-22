@@ -155,6 +155,11 @@
         <span class="planet-dot"></span><span class="planet-label">Hotel AI</span>
       </button>
     </div>
+    <div class="orbit-ring ccw" style="width:780px;height:780px;margin:-390px 0 0 -390px;animation-duration:78s;">
+      <button class="planet c-cyan" style="animation-duration:78s;" data-project="taskforge" data-url="https://task-forge.vercel.app" aria-label="Open TaskForge">
+        <span class="planet-dot"></span><span class="planet-label">TaskForge</span>
+      </button>
+    </div>
   </div>
   <p class="orbit-hint mono">click a planet to open it</p>
   <div class="orbit-panel orbit-panel--lg" id="projectOrbitPanel">
@@ -290,6 +295,24 @@
       <div class="bc-links">
         <a href="https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent" target="_blank" rel="noopener">Code →</a>
         <a href="https://hotel-receptionist-voice-agent.vercel.app" target="_blank" rel="noopener">Live →</a>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <div class="bc-head">
+        <span class="bc-dot c-cyan"></span>
+        <h3>TaskForge</h3>
+        <span class="bc-tag">Automated RLVR Task-Curation Pipeline</span>
+      </div>
+      <p class="bc-desc">Verifies a golden solution, samples a target model's attempts (pass@k) in a sandboxed subprocess, keeps only tasks the target fails, and dedupes near-identical problems by wording and solution shape.</p>
+      <div class="bc-metrics">
+        <div><strong>18 → 15</strong><small>seed tasks curated and kept, latest run</small></div>
+        <div><strong>RLIMIT_CPU / _AS</strong><small>sandboxed subprocess, not just a timeout</small></div>
+        <div><strong>17 tests</strong><small>containment, dedupe, mutator genericity</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/task-forge" target="_blank" rel="noopener">Code →</a>
+        <a href="https://task-forge.vercel.app" target="_blank" rel="noopener">Live →</a>
       </div>
     </article>
   </div>
