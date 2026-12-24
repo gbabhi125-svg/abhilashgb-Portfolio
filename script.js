@@ -561,7 +561,7 @@ if (heroSection) {
   const LINES = [
     '> initializing gbabhilash.sys',
     '> loading modules: aase, telemastream, zerol7',
-    '> loading modules: agrosentinel, agrivein, x-uba, hotelai, taskforge',
+    '> loading modules: agrosentinel, agrivein, x-uba, sini, taskforge',
     '> calibrating orbit mechanics',
     '> rendering galaxy',
     '> status: ready'
