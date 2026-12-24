@@ -446,9 +446,9 @@ const PROJECT_DETAILS = {
     links: [['Code →', 'https://github.com/gbabhi125-svg/x-uba'], ['Demo →', 'https://vigilance-ai-theta.vercel.app']]
   },
   hotelai: {
-    title: 'Hotel Receptionist Voice Agent', sub: 'Real-Time Voice Agent, English + Hindi',
-    desc: "A hotel front desk you can actually call. The browser streams microphone audio over one WebSocket to a relay on Vercel, which holds the API key and connects to Deepgram's Voice Agent: Flux for listening and turn-taking, Gemini 3.5 Flash-Lite for the conversation, Cartesia Sonic 3.6 for an Indian voice. Facts a model gets wrong are handled in code. Opening status is computed from the clock, and numbers are spelled out before speech so the bilingual voice doesn't read an English \"11 PM\" in Hindi. A dropped call reconnects with its history.",
-    metrics: [['~0.8s', 'median reply, 58 turns in scripted test calls'], ['English + Hindi', "answers in the language of the guest's last question"], ['Hands-free', 'turn-taking and interruptions, no push-to-talk']],
+    title: 'Sini, Hotel Receptionist Voice Agent', sub: 'Real-Time Voice Agent, English + Hindi',
+    desc: "Sini answers the phone at a hotel front desk. The browser streams microphone audio over one WebSocket to a relay on Vercel, which holds the API key and connects to Deepgram's Voice Agent: Nova-3 for listening, Gemini 3.5 Flash-Lite for the conversation, Cartesia Sonic 3.6 for an Indian voice. The listener was chosen by testing fast Hindi over crowd noise, where the earlier one kept waiting for the crowd to finish. The page measures how noisy the room is, so background talk doesn't turn her volume down. Facts a model gets wrong are handled in code. Opening status is computed from the clock, and numbers are spelled out before speech so the bilingual voice doesn't read an English \"11 PM\" in Hindi. A dropped call reconnects with its history.",
+    metrics: [['~1.1s', 'median reply in quiet test calls'], ['English + Hindi', "answers in the language of the guest's last question"], ['Hands-free', 'turn-taking and interruptions, no push-to-talk']],
     links: [['Code →', 'https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent'], ['Live →', 'https://hotel-receptionist-voice-agent.vercel.app']]
   },
   taskforge: {
@@ -622,7 +622,7 @@ if (heroSection) {
     { label: 'Open AgroSentinel India', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('agrosentinel'), 250); } },
     { label: 'Open AgriVein', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('agrivein'), 250); } },
     { label: 'Open X-UBA', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('xuba'), 250); } },
-    { label: 'Open Hotel Receptionist Voice Agent', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('hotelai'), 250); } },
+    { label: 'Open Sini, Hotel Receptionist Voice Agent', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('hotelai'), 250); } },
     { label: 'Open TaskForge', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('taskforge'), 250); } },
     { label: 'Open GitHub profile', tag: 'link', action: () => window.open('https://github.com/gbabhi125-svg', '_blank', 'noopener') },
     { label: 'Open LinkedIn', tag: 'link', action: () => window.open('https://linkedin.com/in/gb-abhilash-0a8477299', '_blank', 'noopener') },
