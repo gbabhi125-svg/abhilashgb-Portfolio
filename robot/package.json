@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-robot",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "esbuild robot.js --bundle --minify --format=esm --outfile=../robot.js" },
+  "dependencies": { "three": "^0.170.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

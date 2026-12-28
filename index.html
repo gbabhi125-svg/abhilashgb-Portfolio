@@ -3,480 +3,289 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>G B Abhilash — AI Systems &amp; Full-Stack Engineer</title>
-<meta name="description" content="G B Abhilash — AI Systems and Full-Stack Engineer. Peer-reviewed, PubMed-indexed author. PES University MCA, final year, available immediately."/>
+<title>G B Abhilash, AI systems and full-stack engineer</title>
+<meta name="description" content="G B Abhilash. AI systems and Full-Stack Engineer. Peer-reviewed, PubMed-indexed author. PES University MCA, final year, available immediately."/>
 
 <!-- Open Graph / social share preview -->
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://gbabhilash-portfolio.vercel.app/"/>
-<meta property="og:title" content="G B Abhilash — AI Systems &amp; Full-Stack Engineer"/>
+<meta property="og:title" content="G B Abhilash, AI systems and full-stack engineer"/>
 <meta property="og:description" content="Peer-reviewed, PubMed-indexed author. PES University MCA, final year, available immediately. Backend, AI/ML and systems engineering projects, measured honestly."/>
 <meta property="og:image" content="https://gbabhilash-portfolio.vercel.app/assets/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="G B Abhilash — AI Systems &amp; Full-Stack Engineer"/>
+<meta name="twitter:title" content="G B Abhilash, AI systems and full-stack engineer"/>
 <meta name="twitter:description" content="Peer-reviewed, PubMed-indexed author. PES University MCA, final year, available immediately."/>
 <meta name="twitter:image" content="https://gbabhilash-portfolio.vercel.app/assets/og-image.png"/>
 
+<meta name="theme-color" content="#000000"/>
+<link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="stylesheet" href="style.css"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='75%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='45%25' stop-color='%2338E1FF'/%3E%3Cstop offset='100%25' stop-color='%232E8BFF'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='38' font-family='ui-monospace,Menlo,monospace' font-size='18' font-weight='800' fill='%23061018' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E"/>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml"/>
+<script src="main.js" type="module"></script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to projects</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-<!-- ── BOOT SEQUENCE ── -->
-<div id="bootScreen" class="boot-screen">
-  <div class="boot-lines mono" id="bootLines"></div>
-  <div class="boot-skip mono">press any key to skip</div>
+<header class="bar">
+  <a class="mark" href="#top">gbabhilash<span>.sys</span></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" class="key" id="openPalette" aria-label="Search this page">Ctrl K</button>
+  <details class="menu" id="resumeMenu">
+    <summary class="pill solid">Resume</summary>
+    <div>
+        <a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" download>AI and full-stack engineer</a>
+        <a href="assets/resumes/GB_Abhilash_Resume_Backend.pdf" download>Backend developer</a>
+        <a href="assets/resumes/GB_Abhilash_Resume_FullStack.pdf" download>Full-stack developer</a>
+        <a href="assets/resumes/GB_Abhilash_Resume_DataScientist.pdf" download>Data scientist</a>
+    </div>
+  </details>
+  <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</header>
+<div class="sheet" id="sheet" hidden>
+  <a href="#work">Work</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#contact">Contact</a>
 </div>
 
-<!-- ── COMMAND PALETTE ── -->
-<div id="cmdPalette" class="cmd-overlay" aria-hidden="true">
-  <div class="cmd-box">
-    <div class="cmd-input-row mono">
-      <span class="cmd-prompt">&gt;</span>
-      <input type="text" id="cmdInput" class="cmd-input" placeholder="jump to a section, a project, or an action..." autocomplete="off" spellcheck="false"/>
-      <span class="cmd-key-hint">esc</span>
-    </div>
-    <ul class="cmd-list mono" id="cmdList"></ul>
+<main id="top">
+<section class="hero" id="hero">
+  <h1 aria-label="G B Abhilash"><small aria-hidden="true">Hi, I'm G B</small><span class="name" id="name" aria-hidden="true"><span>A</span><span>B</span><span>H</span><span>I</span><span>L</span><span>A</span><span>S</span><span>H</span></span></h1>
+  <div class="stage" id="stage">
+    <picture id="robotStill"><source media="(min-width: 60rem)" srcset="assets/robot-wide.webp"><img src="assets/robot-phone.webp" alt="A red robot with big round eyes, a patch riveted to its head and a smile made of lamps"></picture>
+    <canvas id="robot" aria-hidden="true"></canvas>
   </div>
-</div>
-
-<canvas id="bgCanvas"></canvas>
-<div class="progress-bar" id="progressBar"></div>
-
-<!-- ── NAV ── -->
-<nav id="nav">
-  <a href="#hero" class="nav-logo">gbabhilash<span>.sys</span></a>
-  <ul class="nav-links">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#architecture">Architecture</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <button class="cmd-hint mono" id="cmdHintBtn" aria-label="Open command palette" title="Open command palette">
-      <span class="cmd-hint-key">⌘K</span>
-    </button>
-    <div class="resume-dropdown">
-      <button class="nav-cta" id="resumeBtn">Resume <span class="caret">▾</span></button>
-      <div class="resume-menu" id="resumeMenu">
-        <a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" download>AI &amp; Full-Stack Engineer</a>
-        <a href="assets/resumes/GB_Abhilash_Resume_Backend.pdf" download>Backend Developer</a>
-        <a href="assets/resumes/GB_Abhilash_Resume_FullStack.pdf" download>Full-Stack Developer</a>
-        <a href="assets/resumes/GB_Abhilash_Resume_DataScientist.pdf" download>Data Scientist</a>
-      </div>
-    </div>
-    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#work">Work</a>
-  <a href="#architecture">Architecture</a>
-  <a href="#research">Research</a>
-  <a href="#skills">Skills</a>
-  <a href="#contact">Contact</a>
-  <a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" class="mm-cta" download>Download Resume</a>
-</div>
-
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="grid-overlay"></div>
-  <div class="hero-inner">
-    <p class="eyebrow mono">AI SYSTEMS &amp; FULL-STACK ENGINEER</p>
-    <h1 class="hero-name">G B ABHILASH</h1>
-    <p class="hero-sub mono">Bengaluru · PES University, MCA (2027) · Available Immediately</p>
-    <p class="hero-tagline">I build the systems that catch failures before they reach a user, then fix themselves.</p>
-
-    <div class="hero-links">
-      <a href="mailto:gbabhi125@gmail.com" class="hl-btn primary">Email Me</a>
-      <a href="https://linkedin.com/in/gb-abhilash-0a8477299" target="_blank" rel="noopener" class="hl-btn">LinkedIn</a>
-      <a href="https://github.com/gbabhi125-svg" target="_blank" rel="noopener" class="hl-btn">GitHub</a>
-      <a href="https://doi.org/10.1016/j.mex.2025.103333" target="_blank" rel="noopener" class="hl-btn">Published Paper</a>
-    </div>
-
-    <div class="stat-strip">
-      <div class="stat-pill"><span class="dot"></span><strong>70/70</strong><small>Trace Diagnosis Benchmark</small></div>
-      <div class="stat-pill"><span class="dot"></span><strong>72k / 8s</strong><small>Go Telemetry Ingest</small></div>
-      <div class="stat-pill"><span class="dot"></span><strong>&lt; 3ms</strong><small>Go L7 WAF Inspection</small></div>
-      <div class="stat-pill"><span class="dot"></span><strong>0.9743 R²</strong><small>Crop Yield Model</small></div>
-      <div class="stat-pill"><span class="dot"></span><strong>PubMed</strong><small>Peer-Reviewed Author</small></div>
-    </div>
-  </div>
-  <div class="scroll-cue mono">scroll ↓</div>
+  <p class="pitch">AI systems and full-stack engineer in Bengaluru. I build the systems that catch failures before they reach a user, then fix themselves.</p>
+  <p class="now"><a class="pill solid" href="mailto:gbabhi125@gmail.com">Email me</a><span>Final-year MCA at PES University. Available immediately.</span></p>
 </section>
 
-<!-- ── FEATURED WORK ── -->
-<section id="work">
-  <div class="section-head">
-    <p class="eyebrow mono">FEATURED WORK</p>
-    <h2>Systems built end to end, measured honestly</h2>
-    <p class="section-sub">Every number below is pulled straight from that project's own repository and its methodology section, including where results fall short. That's the standard here, not a footnote.</p>
-  </div>
-
-  <div class="orbit-system orbit-bg" id="projectOrbit">
-    <div class="sun mono">GB</div>
-    <div class="orbit-ring" style="width:220px;height:220px;margin:-110px 0 0 -110px;animation-duration:22s;">
-      <button class="planet c-cyan" style="animation-duration:22s;" data-project="aase" data-url="https://github.com/gbabhi125-svg/aase" aria-label="Open AASE">
-        <span class="planet-dot"></span><span class="planet-label">AASE</span>
-      </button>
-    </div>
-    <div class="orbit-ring ccw" style="width:300px;height:300px;margin:-150px 0 0 -150px;animation-duration:30s;">
-      <button class="planet c-green" style="animation-duration:30s;" data-project="telemastream" data-url="https://telemastream-dashboard.vercel.app" aria-label="Open TelemaStream">
-        <span class="planet-dot"></span><span class="planet-label">TelemaStream</span>
-      </button>
-    </div>
-    <div class="orbit-ring" style="width:380px;height:380px;margin:-190px 0 0 -190px;animation-duration:38s;">
-      <button class="planet c-amber" style="animation-duration:38s;" data-project="zerol7" data-url="https://github.com/gbabhi125-svg/ZeroL7" aria-label="Open ZeroL7">
-        <span class="planet-dot"></span><span class="planet-label">ZeroL7</span>
-      </button>
-    </div>
-    <div class="orbit-ring ccw" style="width:460px;height:460px;margin:-230px 0 0 -230px;animation-duration:46s;">
-      <button class="planet c-lime" style="animation-duration:46s;" data-project="agrosentinel" data-url="https://agro-sentinel-india.vercel.app" aria-label="Open AgroSentinel India">
-        <span class="planet-dot"></span><span class="planet-label">AgroSentinel</span>
-      </button>
-    </div>
-    <div class="orbit-ring" style="width:540px;height:540px;margin:-270px 0 0 -270px;animation-duration:54s;">
-      <button class="planet c-purple" style="animation-duration:54s;" data-project="agrivein" data-url="https://agrivein.vercel.app" aria-label="Open AgriVein">
-        <span class="planet-dot"></span><span class="planet-label">AgriVein</span>
-      </button>
-    </div>
-    <div class="orbit-ring ccw" style="width:620px;height:620px;margin:-310px 0 0 -310px;animation-duration:62s;">
-      <button class="planet c-red" style="animation-duration:62s;" data-project="xuba" data-url="https://vigilance-ai-theta.vercel.app" aria-label="Open X-UBA">
-        <span class="planet-dot"></span><span class="planet-label">X-UBA</span>
-      </button>
-    </div>
-    <div class="orbit-ring" style="width:700px;height:700px;margin:-350px 0 0 -350px;animation-duration:70s;">
-      <button class="planet c-blue" style="animation-duration:70s;" data-project="hotelai" data-url="https://hotel-receptionist-voice-agent.vercel.app" aria-label="Open Sini, Hotel Receptionist Voice Agent">
-        <span class="planet-dot"></span><span class="planet-label">Sini</span>
-      </button>
-    </div>
-    <div class="orbit-ring ccw" style="width:780px;height:780px;margin:-390px 0 0 -390px;animation-duration:78s;">
-      <button class="planet c-cyan" style="animation-duration:78s;" data-project="taskforge" data-url="https://task-forge-gbabhi125-svgs-projects.vercel.app" aria-label="Open TaskForge">
-        <span class="planet-dot"></span><span class="planet-label">TaskForge</span>
-      </button>
-    </div>
-    <div class="orbit-ring" style="width:860px;height:860px;margin:-430px 0 0 -430px;animation-duration:86s;">
-      <button class="planet c-amber" style="animation-duration:86s;" data-project="streamsplice" data-url="https://streamsplice.vercel.app" aria-label="Open StreamSplice">
-        <span class="planet-dot"></span><span class="planet-label">StreamSplice</span>
-      </button>
-    </div>
-  </div>
-  <p class="orbit-hint mono">click a planet to open it</p>
-  <div class="orbit-panel orbit-panel--lg" id="projectOrbitPanel">
-    <button class="orbit-panel-close" id="projectOrbitClose" aria-label="Close">×</button>
-    <div class="op-head">
-      <h4 id="projectOrbitTitle"></h4>
-      <p class="op-sub" id="projectOrbitSub"></p>
-    </div>
-    <p class="op-desc" id="projectOrbitDesc"></p>
-    <div class="op-metrics" id="projectOrbitMetrics"></div>
-    <div class="op-links" id="projectOrbitLinks"></div>
-  </div>
-
-  <div class="bento">
-    <article class="bento-card bento-card--wide">
-      <a class="bc-shot" href="https://streamsplice.vercel.app" target="_blank" rel="noopener"><img src="assets/streamsplice-desk.webp" width="698" height="540" loading="lazy" alt="The live page: a yellow 3D switchboard desk. The first model's plug has been pulled out, the second one is in the jack, and lamps show who wrote each word."></a>
-      <div class="bc-body">
-      <div class="bc-head">
-        <span class="bc-dot c-amber"></span>
-        <h3>StreamSplice</h3>
-        <span class="bc-tag">LLM Gateway That Survives Provider Failure, in Go</span>
-      </div>
-      <p class="bc-desc">An OpenAI-compatible gateway that keeps an answer going when the model writing it dies. The half-finished text moves to the next model, the overlap is removed, and the reader sees one unbroken reply in the same stream. On the live page, real Groq and Gemini models are cords in a 3D switchboard. Ask a question, pull the plug on the one that is writing, and watch another finish its sentence.</p>
-      <div class="bc-metrics">
-        <div><strong>5,000 / 5,000</strong><small>answers finished in simulated outages, 771 without it</small></div>
-        <div><strong>~0.25ms</strong><small>added to the first token, median</small></div>
-        <div><strong>97 real cuts</strong><small>none repeated or broke a word, 2 read clumsily</small></div>
-        <div><strong>0.36s</strong><small>median takeover between real models</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/streamsplice" target="_blank" rel="noopener">Code →</a>
-        <a href="https://streamsplice.vercel.app" target="_blank" rel="noopener">Live →</a>
-      </div>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-cyan"></span>
-        <h3>AASE</h3>
-        <span class="bc-tag">Agent Autopsy &amp; Self-Evolution Engine</span>
-      </div>
-      <p class="bc-desc">Detects why an LLM agent failed through deterministic checks and a three-agent debate, then rewrites the agent's own system prompt with no retraining.</p>
-      <div class="bc-metrics">
-        <div><strong>70 / 70</strong><small>controlled diagnosis benchmark</small></div>
-        <div><strong>184 traces</strong><small>Who&amp;When benchmark, ICML 2025</small></div>
-        <div><strong>33% → 100%</strong><small>unseen-task recovery, zero regressions</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/aase" target="_blank" rel="noopener">Code →</a>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-green"></span>
-        <h3>TelemaStream</h3>
-        <span class="bc-tag">High-Throughput IoT Telemetry Pipeline</span>
-      </div>
-      <p class="bc-desc">A Go ingestion service with deliberate backpressure load shedding, feeding a Lambda-style hot/cold storage split and a live Next.js dashboard.</p>
-      <div class="bc-metrics">
-        <div><strong>72,000 / 8s</strong><small>sensor readings under spike load</small></div>
-        <div><strong>~48k / ~24k</strong><small>accepted vs. shed, memory stayed flat</small></div>
-        <div><strong>Go + Redpanda</strong><small>+ TimescaleDB + MinIO</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/Project-TelemaStream" target="_blank" rel="noopener">Code →</a>
-        <a href="https://telemastream-dashboard.vercel.app" target="_blank" rel="noopener">Live Dashboard →</a>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-amber"></span>
-        <h3>ZeroL7</h3>
-        <span class="bc-tag">Layer 7 Reverse Proxy &amp; WAF, in Go</span>
-      </div>
-      <p class="bc-desc">No net/http on the hot path: a hand-rolled HTTP/1.1 parser, a dual-pass regex plus structural WAF, and zero-downtime hot config reload.</p>
-      <div class="bc-metrics">
-        <div><strong>&lt; 3.0ms</strong><small>WAF inspection latency budget, tested</small></div>
-        <div><strong>RE2-based</strong><small>regex, immune to ReDoS</small></div>
-        <div><strong>CI-gated</strong><small>blocks live SQLi/XSS before k6 load test</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/ZeroL7" target="_blank" rel="noopener">Code →</a>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-lime"></span>
-        <h3>AgroSentinel India</h3>
-        <span class="bc-tag">ML Crop-Risk Platform for Indian Farmers</span>
-      </div>
-      <p class="bc-desc">Four trained ML models behind a 12-endpoint Flask API and a full React interface, in six Indian languages.</p>
-      <div class="bc-metrics">
-        <div><strong>0.9743 R²</strong><small>yield prediction, best of 6 algorithms</small></div>
-        <div><strong>99.84%</strong><small>drought-risk classification accuracy</small></div>
-        <div><strong>236,449</strong><small>records, 105 crops, 33 states</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/agro-sentinel-india" target="_blank" rel="noopener">Code →</a>
-        <a href="https://agro-sentinel-india.vercel.app" target="_blank" rel="noopener">Live →</a>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-purple"></span>
-        <h3>AgriVein</h3>
-        <span class="bc-tag">Groundwater &amp; Borewell Suitability Scanner</span>
-      </div>
-      <p class="bc-desc">Estimates soil moisture, groundwater depth and borewell success from a single GPS pin, built on free public satellite and weather APIs.</p>
-      <div class="bc-metrics">
-        <div><strong>NASA POWER</strong><small>+ Open-Meteo, no paid keys</small></div>
-        <div><strong>Next.js 16</strong><small>React-Leaflet interactive map</small></div>
-        <div><strong>Transparent</strong><small>formula, not a black box</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/AgriVein" target="_blank" rel="noopener">Code →</a>
-        <a href="https://agrivein.vercel.app" target="_blank" rel="noopener">Live →</a>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-red"></span>
-        <h3>X-UBA</h3>
-        <span class="bc-tag">Insider-Threat / UEBA Detection — MCA Major Project</span>
-      </div>
-      <p class="bc-desc">Fuses four risk signals through a meta-model with SHAP-explained decisions, tested against a 10,000-identity synthetic dataset.</p>
-      <div class="bc-metrics">
-        <div><strong>F1 = 0.882</strong><small>fused risk model vs. 0.862 best single signal</small></div>
-        <div><strong>94.1%</strong><small>anomaly detection accuracy, XGBoost</small></div>
-        <div><strong>74x</strong><small>SHAP explanation fidelity over random features</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/x-uba" target="_blank" rel="noopener">Code →</a>
-        <a href="https://vigilance-ai-theta.vercel.app" target="_blank" rel="noopener">Demo →</a>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-blue"></span>
-        <h3>Sini, Hotel Receptionist Voice Agent</h3>
-        <span class="bc-tag">Real-Time Voice Agent, English + Hindi</span>
-      </div>
-      <p class="bc-desc">Sini answers the phone at a hotel front desk, on the website or on a real Indian phone number. One two-way audio stream stays up for the whole call: Deepgram Nova-3 listens, Gemini 3.5 Flash-Lite decides what to say, and Cartesia Sonic 3.6 says it in an Indian voice. She understands fast Hindi and English even with people talking nearby, stops when interrupted, and reads a booking back before confirming it.</p>
-      <div class="bc-metrics">
-        <div><strong>~1.1s</strong><small>median reply in quiet test calls</small></div>
-        <div><strong>English + Hindi</strong><small>answers in the language of the guest's last question</small></div>
-        <div><strong>Real phone line</strong><small>the same receptionist answers an Indian number</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent" target="_blank" rel="noopener">Code →</a>
-        <a href="https://hotel-receptionist-voice-agent.vercel.app" target="_blank" rel="noopener">Live →</a>
-      </div>
-    </article>
-
-    <article class="bento-card">
-      <div class="bc-head">
-        <span class="bc-dot c-cyan"></span>
-        <h3>TaskForge</h3>
-        <span class="bc-tag">Automated RLVR Task-Curation Pipeline</span>
-      </div>
-      <p class="bc-desc">Verifies a golden solution, samples a target model's attempts (pass@k) in a sandboxed subprocess, keeps only tasks the target fails, and dedupes near-identical problems by wording and solution shape. Four interchangeable target-model providers behind one interface, and a showcase page that runs the pipeline in your own browser instead of on a server.</p>
-      <div class="bc-metrics">
-        <div><strong>18 → 15</strong><small>seed tasks curated and kept, latest run</small></div>
-        <div><strong>RLIMIT_CPU / _AS</strong><small>sandboxed subprocess, not just a timeout</small></div>
-        <div><strong>Runs in-browser</strong><small>Pyodide WebAssembly — no backend executing untrusted code</small></div>
-        <div><strong>28 tests</strong><small>containment, dedupe, browser/CLI verdict parity</small></div>
-      </div>
-      <div class="bc-links">
-        <a href="https://github.com/gbabhi125-svg/task-forge" target="_blank" rel="noopener">Code →</a>
-        <a href="https://task-forge-gbabhi125-svgs-projects.vercel.app" target="_blank" rel="noopener">Live →</a>
-      </div>
-    </article>
-  </div>
-
-  <p class="also-building mono">Also building: <a href="https://github.com/gbabhi125-svg/Reach" target="_blank" rel="noopener">Reach</a> — a waste-collection marketplace connecting generators, kabadiwalas, and recyclers.</p>
+<section class="lead">
+  <p>My software expects things to break. One project <a href="#aase" style="--c:#4fd0b0">diagnoses failing AI agents</a> and repairs their instructions. Another <a href="#streamsplice" style="--c:#ffc400">finishes a sentence</a> when the model writing it dies. A third takes in <a href="#telemastream" style="--c:#5c8cff">72,000 sensor readings in 8 seconds</a> and drops what it can't hold, on purpose.</p>
 </section>
 
-<!-- ── ARCHITECTURE ── -->
-<section id="architecture">
-  <div class="section-head">
-    <p class="eyebrow mono">HOW THE FLAGSHIP SYSTEMS CONNECT</p>
-    <h2>Self-repair loop, and the telemetry edge</h2>
+<section class="work" id="work">
+  <div class="head">
+    <h2>Work</h2>
+    <p>Nine projects, each drawn as the machine it would be. The numbers come from each project's own repository, including where results fall short.</p>
   </div>
-  <div class="arch-wrap">
-    <img src="https://raw.githubusercontent.com/gbabhi125-svg/gbabhi125-svg/main/assets/architecture-engine.svg" alt="AASE self-repair loop and TelemaStream plus ZeroL7 edge pipeline" />
+  <div class="stack" id="stack">
+    <article class="card" id="aase" style="--c:#4fd0b0">
+      <a class="shot" href="https://github.com/gbabhi125-svg/aase" target="_blank" rel="noopener"><img src="assets/work/aase.webp" width="1400" height="1080" decoding="async" alt="A small red robot lies on an operating table with its chest open, under a surgical lamp. The monitor beside it shows a trace with one red spike and the words: step 6 failed."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">1</span><div><h3>AASE</h3><p>Agent Autopsy and Self-Evolution Engine</p></div></header>
+        <p class="desc">Finds out why an AI agent failed, then rewrites the agent's own instructions so that it doesn't happen again. No retraining.</p>
+        <dl>
+          <div><dt>70 / 70</dt><dd>diagnosed correctly on a controlled benchmark</dd></div>
+          <div><dt>184</dt><dd>real traces from the Who&amp;When benchmark, ICML 2025</dd></div>
+          <div><dt>33% → 100%</dt><dd>recovery on unseen tasks, with no regressions</dd></div>
+          <div><dt>7</dt><dd>types of failure it can tell apart</dd></div>
+        </dl>
+        <details><summary>How it works</summary><ol class="chain"><li><b>Trace</b> The raw log of what the agent did.</li><li><b>Fixed checks</b> Python validators look first. No language model involved.</li><li><b>Debate</b> A prosecutor blames the agent, a defender blames the environment, and a coroner rules.</li><li><b>Ledger</b> ChromaDB remembers every failure, so a repeat is recognised at once.</li><li><b>Regression gate</b> A repair only stays if nothing that worked before breaks.</li></ol></details>
+        <p class="go">
+          <a class="pill solid" href="https://github.com/gbabhi125-svg/aase" target="_blank" rel="noopener">Code<span class="sr"> for AASE</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="streamsplice" style="--c:#ffc400">
+      <a class="shot" href="https://streamsplice.vercel.app" target="_blank" rel="noopener"><img src="assets/work/streamsplice.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="A yellow switchboard desk. The first model&#x27;s plug has been pulled out, the second one is in the jack, and lamps show who wrote each word."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">2</span><div><h3>StreamSplice</h3><p>LLM gateway that survives provider failure, in Go</p></div></header>
+        <p class="desc">Keeps an answer going when the model writing it dies. The half-finished text moves to the next model, the overlap is removed, and the reader sees one unbroken reply. On the live page you can pull the plug on a real model and watch another finish its sentence.</p>
+        <dl>
+          <div><dt>5,000 / 5,000</dt><dd>answers finished in simulated outages, 771 without it</dd></div>
+          <div><dt>97 real cuts</dt><dd>none repeated or broke a word, 2 read clumsily</dd></div>
+          <div><dt>0.36s</dt><dd>median takeover between real models</dd></div>
+          <div><dt>~0.25ms</dt><dd>added to the first token, median</dd></div>
+        </dl>
+        <details><summary>How it works</summary><p>Before the first token, a failed model is swapped without a trace. After it, the text already sent goes to the next model as an unfinished reply, with the exact words where it has to begin. The gateway holds the new text back until it finds those words, so the two halves meet exactly, even inside a word. A model that goes back to an earlier sentence is asked again before the reader sees anything. Testing on real models found 10 bad joins in 34, and those two changes brought it to none in 97. Circuit breakers, rate limits, load shedding, live config reload and Prometheus metrics sit around it, in one Go binary with no dependencies. An answer that cannot be finished is reported as incomplete, never passed off as whole.</p></details>
+        <p class="go">
+          <a class="pill solid" href="https://streamsplice.vercel.app" target="_blank" rel="noopener">Live<span class="sr"> for StreamSplice</span></a>
+          <a class="pill" href="https://github.com/gbabhi125-svg/streamsplice" target="_blank" rel="noopener">Code<span class="sr"> for StreamSplice</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="telemastream" style="--c:#5c8cff">
+      <a class="shot" href="https://telemastream-dashboard.vercel.app" target="_blank" rel="noopener"><img src="assets/work/telemastream.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="A blue machine. Marbles pour from a hopper through a glass tube to a valve, which fills a hot tank and a cold tank and drops the rest into a red tray marked shed."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">3</span><div><h3>TelemaStream</h3><p>High-throughput IoT telemetry pipeline</p></div></header>
+        <p class="desc">A Go service that takes in sensor readings faster than it can store them, drops the excess on purpose instead of falling over, and splits the rest into hot and cold storage behind a live Next.js dashboard.</p>
+        <dl>
+          <div><dt>72,000 / 8s</dt><dd>sensor readings under spike load</dd></div>
+          <div><dt>~48k / ~24k</dt><dd>accepted and shed, memory stayed flat</dd></div>
+          <div><dt>Go + Redpanda</dt><dd>with TimescaleDB and MinIO</dd></div>
+        </dl>
+        <details><summary>How it works</summary><ol class="chain"><li><b>Sensors</b> 72,000 events in 8 seconds, a simulated spike.</li><li><b>ZeroL7</b> My own firewall checks every request, by pattern and by structure.</li><li><b>Go ingestor</b> A ring buffer with backpressure.</li><li><b>Redpanda</b> Streaming over the Kafka API.</li><li><b>Two stores</b> TimescaleDB feeds the live dashboard. MinIO keeps the archive.</li></ol></details>
+        <p class="go">
+          <a class="pill solid" href="https://telemastream-dashboard.vercel.app" target="_blank" rel="noopener">Live dashboard<span class="sr"> for TelemaStream</span></a>
+          <a class="pill" href="https://github.com/gbabhi125-svg/Project-TelemaStream" target="_blank" rel="noopener">Code<span class="sr"> for TelemaStream</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="zerol7" style="--c:#f1ece0">
+      <a class="shot" href="https://github.com/gbabhi125-svg/ZeroL7" target="_blank" rel="noopener"><img src="assets/work/zerol7.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="A white baggage scanner. Parcels marked GET / and /login ride through on the belt. A red one with an SQL injection on its label has been thrown out, and the screen says: blocked."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">4</span><div><h3>ZeroL7</h3><p>Layer 7 reverse proxy and firewall, in Go</p></div></header>
+        <p class="desc">Sits in front of a web server and stops attacks before they arrive. No net/http on the hot path: a hand-written HTTP/1.1 parser, a firewall that checks both patterns and structure, and config reload without downtime.</p>
+        <dl>
+          <div><dt>&lt; 3.0ms</dt><dd>inspection budget per request, tested</dd></div>
+          <div><dt>RE2-based</dt><dd>patterns, immune to ReDoS</dd></div>
+          <div><dt>CI-gated</dt><dd>live SQLi and XSS must be blocked before the k6 load test runs</dd></div>
+        </dl>
+        <p class="go">
+          <a class="pill solid" href="https://github.com/gbabhi125-svg/ZeroL7" target="_blank" rel="noopener">Code<span class="sr"> for ZeroL7</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="agrosentinel" style="--c:#4cc168">
+      <a class="shot" href="https://agro-sentinel-india.vercel.app" target="_blank" rel="noopener"><img src="assets/work/agrosentinel.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="A green tray with rows of young plants, a weather mast and a sun. Four gauges read yield, drought, failure and season, above six language keys."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">5</span><div><h3>AgroSentinel India</h3><p>Crop-risk platform for Indian farmers</p></div></header>
+        <p class="desc">Four trained models behind a 12-endpoint Flask API and a full React interface, in six Indian languages.</p>
+        <dl>
+          <div><dt>0.9743 R²</dt><dd>yield prediction, best of 6 algorithms</dd></div>
+          <div><dt>99.84%</dt><dd>drought-risk classification accuracy</dd></div>
+          <div><dt>236,449</dt><dd>records, 105 crops, 33 states</dd></div>
+        </dl>
+        <p class="go">
+          <a class="pill solid" href="https://agro-sentinel-india.vercel.app" target="_blank" rel="noopener">Live<span class="sr"> for AgroSentinel India</span></a>
+          <a class="pill" href="https://github.com/gbabhi125-svg/agro-sentinel-india" target="_blank" rel="noopener">Code<span class="sr"> for AgroSentinel India</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="agrivein" style="--c:#f08048">
+      <a class="shot" href="https://agrivein.vercel.app" target="_blank" rel="noopener"><img src="assets/work/agrivein.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="A block of earth cut open to show grass, soil, clay, blue groundwater and rock. A drill reaches the water below a hand pump, next to a red map pin. A satellite passes above."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">6</span><div><h3>AgriVein</h3><p>Groundwater and borewell scanner</p></div></header>
+        <p class="desc">Drop a pin, and it estimates soil moisture, groundwater depth and the chance that a borewell succeeds there. It runs on free public satellite and weather data.</p>
+        <dl>
+          <div><dt>NASA POWER</dt><dd>and Open-Meteo, no paid keys</dd></div>
+          <div><dt>Next.js 16</dt><dd>with an interactive React-Leaflet map</dd></div>
+          <div><dt>Transparent</dt><dd>a formula you can read, not a black box</dd></div>
+        </dl>
+        <p class="go">
+          <a class="pill solid" href="https://agrivein.vercel.app" target="_blank" rel="noopener">Live<span class="sr"> for AgriVein</span></a>
+          <a class="pill" href="https://github.com/gbabhi125-svg/AgriVein" target="_blank" rel="noopener">Code<span class="sr"> for AgriVein</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="xuba" style="--c:#9c80ff">
+      <a class="shot" href="https://vigilance-ai-theta.vercel.app" target="_blank" rel="noopener"><img src="assets/work/xuba.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="A violet console. Four small gauges are wired to one large risk gauge with its needle in the red. One of four identity badges stands out, and a red alarm is lit."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">7</span><div><h3>X-UBA</h3><p>Insider-threat detection, my MCA major project</p></div></header>
+        <p class="desc">Fuses four risk signals through a meta-model and explains every decision with SHAP. Tested on a synthetic dataset of 10,000 identities.</p>
+        <dl>
+          <div><dt>F1 = 0.882</dt><dd>for the fused model, 0.862 for the best single signal</dd></div>
+          <div><dt>94.1%</dt><dd>anomaly detection accuracy, XGBoost</dd></div>
+          <div><dt>74x</dt><dd>SHAP explanation fidelity over random features</dd></div>
+        </dl>
+        <p class="go">
+          <a class="pill solid" href="https://vigilance-ai-theta.vercel.app" target="_blank" rel="noopener">Demo<span class="sr"> for X-UBA</span></a>
+          <a class="pill" href="https://github.com/gbabhi125-svg/x-uba" target="_blank" rel="noopener">Code<span class="sr"> for X-UBA</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="sini" style="--c:#ff7aa2">
+      <a class="shot" href="https://hotel-receptionist-voice-agent.vercel.app" target="_blank" rel="noopener"><img src="assets/work/sini.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="A pink telephone and a brass reception bell on a hotel desk, in front of a board of room keys. Sound waves come from the handset."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">8</span><div><h3>Sini</h3><p>Hotel receptionist that answers by voice</p></div></header>
+        <p class="desc">Answers the phone at a hotel front desk, on the website or on a real Indian phone number. She understands fast Hindi and English even with people talking nearby, stops when interrupted, and reads a booking back before confirming it.</p>
+        <dl>
+          <div><dt>~1.1s</dt><dd>median reply in quiet test calls</dd></div>
+          <div><dt>English + Hindi</dt><dd>answers in the language of the guest's last question</dd></div>
+          <div><dt>Real phone line</dt><dd>the same receptionist answers an Indian number</dd></div>
+          <div><dt>Hands-free</dt><dd>turn-taking and interruptions, no push-to-talk</dd></div>
+        </dl>
+        <details><summary>How it works</summary><p>The browser streams microphone audio over one WebSocket to a relay on Vercel, which holds the API key and connects to Deepgram's Voice Agent: Nova-3 for listening, Gemini 3.5 Flash-Lite for the conversation, Cartesia Sonic 3.6 for an Indian voice. The listener was chosen by testing fast Hindi over crowd noise, where the earlier one kept waiting for the crowd to finish. The page measures how noisy the room is, so background talk doesn't turn her volume down. Facts a model gets wrong are handled in code. Opening status is computed from the clock, and numbers are spelled out before speech so the bilingual voice doesn't read an English "11 PM" in Hindi. On the phone line, Exotel streams the caller's 8 kHz audio to the same receptionist. Her speech is handed over a few seconds at a time, so an interruption stops her cleanly, and she hangs up once her goodbye has played. On the website, a dropped call reconnects with its history.</p></details>
+        <p class="go">
+          <a class="pill solid" href="https://hotel-receptionist-voice-agent.vercel.app" target="_blank" rel="noopener">Live<span class="sr"> for Sini</span></a>
+          <a class="pill" href="https://github.com/gbabhi125-svg/hotel-receptionist-voice-agent" target="_blank" rel="noopener">Code<span class="sr"> for Sini</span></a>
+        </p>
+      </div>
+    </article>
+    <article class="card" id="taskforge" style="--c:#ff9a3a">
+      <a class="shot" href="https://task-forge-gbabhi125-svgs-projects.vercel.app" target="_blank" rel="noopener"><img src="assets/work/taskforge.webp" width="1400" height="1080" loading="lazy" decoding="async" alt="An orange press on a conveyor belt. Grey cubes with question marks go in, green cubes with ticks come out, three rejects sit in a red bin, and a counter reads 18 to 15."></a>
+      <div class="about">
+        <header><span class="no" aria-hidden="true">9</span><div><h3>TaskForge</h3><p>Curation pipeline for coding tasks</p></div></header>
+        <p class="desc">Collects coding problems worth training a model on. It checks that the reference solution really works, lets a target model try, and keeps only the problems that the model fails. Near-duplicates are thrown out.</p>
+        <dl>
+          <div><dt>18 → 15</dt><dd>seed tasks curated and kept, latest run</dd></div>
+          <div><dt>RLIMIT_CPU / _AS</dt><dd>a sandboxed subprocess with real resource caps</dd></div>
+          <div><dt>Runs in-browser</dt><dd>Pyodide WebAssembly, no server executes untrusted code</dd></div>
+          <div><dt>28 tests</dt><dd>containment, dedupe, browser and CLI agree</dd></div>
+        </dl>
+        <details><summary>How it works</summary><p>Verifies that a golden solution passes its own tests, samples a target model’s attempts (pass@k) in an isolated subprocess, keeps only tasks the target fails, and dedupes near-identical problems by both wording and solution shape. Groq, Gemini and any OpenAI-compatible endpoint sit behind one interface. Rather than host a public endpoint that executes model-generated code, the showcase page ships CPython to the visitor’s browser via WebAssembly and runs the curation there. A parity test pins those verdicts to the CLI’s.</p></details>
+        <p class="go">
+          <a class="pill solid" href="https://task-forge-gbabhi125-svgs-projects.vercel.app" target="_blank" rel="noopener">Live<span class="sr"> for TaskForge</span></a>
+          <a class="pill" href="https://github.com/gbabhi125-svg/task-forge" target="_blank" rel="noopener">Code<span class="sr"> for TaskForge</span></a>
+        </p>
+      </div>
+    </article>
+  </div>
+  <p class="also">Also building <a href="https://github.com/gbabhi125-svg/Reach" target="_blank" rel="noopener">Reach</a>, a waste-collection marketplace connecting generators, kabadiwalas, and recyclers.</p>
+</section>
+
+<section class="skills" id="skills">
+  <h2 class="sr">Skills</h2>
+    <div class="strip" aria-hidden="true"><div class="run" style="--t:64s"><span>Go</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>FastAPI</span><span>Flask</span><span>Node.js</span><span>REST APIs</span><span>WebSockets</span><span>PostgreSQL</span><span>TimescaleDB</span><span>MongoDB</span><span>Go</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>FastAPI</span><span>Flask</span><span>Node.js</span><span>REST APIs</span><span>WebSockets</span><span>PostgreSQL</span><span>TimescaleDB</span><span>MongoDB</span></div></div>
+    <div class="strip" aria-hidden="true"><div class="run back" style="--t:78s"><span>React.js</span><span>Next.js</span><span>D3.js</span><span>Chart.js</span><span>React-Leaflet</span><span>scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>Pandas</span><span>NumPy</span><span>SHAP</span><span>LangChain</span><span>ChromaDB</span><span>Groq</span><span>Gemini</span><span>Deepgram</span><span>Cartesia</span><span>React.js</span><span>Next.js</span><span>D3.js</span><span>Chart.js</span><span>React-Leaflet</span><span>scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>Pandas</span><span>NumPy</span><span>SHAP</span><span>LangChain</span><span>ChromaDB</span><span>Groq</span><span>Gemini</span><span>Deepgram</span><span>Cartesia</span></div></div>
+    <div class="strip" aria-hidden="true"><div class="run" style="--t:60s"><span>Docker</span><span>Terraform</span><span>Redpanda</span><span>MinIO</span><span>Prometheus</span><span>OpenTelemetry</span><span>CI/CD</span><span>Git</span><span>GitHub</span><span>Linux</span><span>Vercel</span><span>Render</span><span>Claude Code</span><span>Docker</span><span>Terraform</span><span>Redpanda</span><span>MinIO</span><span>Prometheus</span><span>OpenTelemetry</span><span>CI/CD</span><span>Git</span><span>GitHub</span><span>Linux</span><span>Vercel</span><span>Render</span><span>Claude Code</span></div></div>
+  <div class="cats">
+      <div><h3>Languages</h3><p>Go, Python, TypeScript, JavaScript, Java, SQL, HTML/CSS</p></div>
+      <div><h3>Backend and systems</h3><p>FastAPI, Flask, Node.js, REST APIs, Microservices, WebSockets, PostgreSQL, TimescaleDB, MongoDB</p></div>
+      <div><h3>AI and ML</h3><p>scikit-learn, XGBoost, TensorFlow, Pandas, NumPy, SHAP, LangChain, ChromaDB, Groq and Gemini APIs, voice agents (Deepgram, Cartesia)</p></div>
+      <div><h3>Frontend</h3><p>React.js, Next.js, D3.js, Chart.js, React-Leaflet, responsive and dark-mode UI</p></div>
+      <div><h3>Infrastructure</h3><p>Docker, Terraform, Redpanda (Kafka API), MinIO (S3), Prometheus, OpenTelemetry, CI/CD, Git, GitHub, Linux, Vercel, Render, Claude Code</p></div>
   </div>
 </section>
 
-<!-- ── RESEARCH ── -->
-<section id="research">
-  <div class="section-head">
-    <p class="eyebrow mono">PUBLISHED RESEARCH</p>
-    <h2>Parkinson's Disease Detection using InceptionV3</h2>
+<section class="research" id="research">
+  <div class="head">
+    <h2>Research</h2>
   </div>
-  <div class="research-card">
-    <div class="rc-left">
-      <p class="rc-journal">MethodsX, Elsevier · Vol. 14 · 2025</p>
-      <p class="rc-authors">Shanthappa, Bayari, <strong>G.B. Abhilash</strong>, Gokul, Ashish</p>
-      <p class="rc-role">Co-authored as one of five; owned the CNN architecture, training pipeline and results analysis.</p>
-      <div class="rc-links">
-        <a href="https://doi.org/10.1016/j.mex.2025.103333" target="_blank" rel="noopener" class="hl-btn primary">DOI: 10.1016/j.mex.2025.103333</a>
-      </div>
-    </div>
+  <div class="paper">
+    <h3>Parkinson's Disease Detection using InceptionV3</h3>
+    <p class="where">MethodsX, Elsevier. Volume 14, 2025. Peer-reviewed and PubMed-indexed.</p>
+    <p>Shanthappa, Bayari, <strong>G.B. Abhilash</strong>, Gokul, Ashish</p>
+    <p>One of five co-authors. I owned the CNN architecture, the training pipeline and the results analysis.</p>
+    <p class="go"><a class="pill" href="https://doi.org/10.1016/j.mex.2025.103333" target="_blank" rel="noopener">Read the paper</a></p>
   </div>
-</section>
-
-<!-- ── SKILLS ── -->
-<section id="skills">
-  <div class="section-head">
-    <p class="eyebrow mono">TECHNICAL SKILLS</p>
-    <h2>What I build with</h2>
-  </div>
-
-  <div class="orbit-system orbit-system--sm orbit-bg" id="skillOrbit">
-    <div class="sun mono">SKILLS</div>
-    <div class="orbit-ring" style="width:200px;height:200px;margin:-100px 0 0 -100px;animation-duration:20s;">
-      <button class="planet c-cyan" style="animation-duration:20s;" data-category="languages" aria-label="Open Languages">
-        <span class="planet-dot"></span><span class="planet-label">Languages</span>
-      </button>
-    </div>
-    <div class="orbit-ring ccw" style="width:280px;height:280px;margin:-140px 0 0 -140px;animation-duration:28s;">
-      <button class="planet c-green" style="animation-duration:28s;" data-category="backend" aria-label="Open Backend">
-        <span class="planet-dot"></span><span class="planet-label">Backend</span>
-      </button>
-    </div>
-    <div class="orbit-ring" style="width:360px;height:360px;margin:-180px 0 0 -180px;animation-duration:36s;">
-      <button class="planet c-purple" style="animation-duration:36s;" data-category="aiml" aria-label="Open AI and ML">
-        <span class="planet-dot"></span><span class="planet-label">AI / ML</span>
-      </button>
-    </div>
-    <div class="orbit-ring ccw" style="width:440px;height:440px;margin:-220px 0 0 -220px;animation-duration:44s;">
-      <button class="planet c-amber" style="animation-duration:44s;" data-category="frontend" aria-label="Open Frontend">
-        <span class="planet-dot"></span><span class="planet-label">Frontend</span>
-      </button>
-    </div>
-    <div class="orbit-ring" style="width:520px;height:520px;margin:-260px 0 0 -260px;animation-duration:52s;">
-      <button class="planet c-red" style="animation-duration:52s;" data-category="infra" aria-label="Open Infra and DevOps">
-        <span class="planet-dot"></span><span class="planet-label">Infra / DevOps</span>
-      </button>
-    </div>
-  </div>
-  <p class="orbit-hint mono">click a planet to open its skills</p>
-  <div class="orbit-panel" id="skillOrbitPanel">
-    <button class="orbit-panel-close" id="skillOrbitClose" aria-label="Close">×</button>
-    <h4 id="skillOrbitTitle"></h4>
-    <p id="skillOrbitList"></p>
-  </div>
-
-  <div class="marquee-row">
-    <div class="marquee-track track-left">
-      <span class="skill-pill">🐹 Go</span><span class="skill-pill">🐍 Python</span><span class="skill-pill">🔷 TypeScript</span><span class="skill-pill">🟨 JavaScript</span><span class="skill-pill">☕ Java</span><span class="skill-pill">🗄 SQL</span><span class="skill-pill">⚡ FastAPI</span><span class="skill-pill">🧪 Flask</span><span class="skill-pill">🟢 Node.js</span><span class="skill-pill">🔌 REST APIs</span><span class="skill-pill">📡 WebSockets</span><span class="skill-pill">🐘 PostgreSQL</span><span class="skill-pill">⏱ TimescaleDB</span><span class="skill-pill">🍃 MongoDB</span>
-      <span class="skill-pill">🐹 Go</span><span class="skill-pill">🐍 Python</span><span class="skill-pill">🔷 TypeScript</span><span class="skill-pill">🟨 JavaScript</span><span class="skill-pill">☕ Java</span><span class="skill-pill">🗄 SQL</span><span class="skill-pill">⚡ FastAPI</span><span class="skill-pill">🧪 Flask</span><span class="skill-pill">🟢 Node.js</span><span class="skill-pill">🔌 REST APIs</span><span class="skill-pill">📡 WebSockets</span><span class="skill-pill">🐘 PostgreSQL</span><span class="skill-pill">⏱ TimescaleDB</span><span class="skill-pill">🍃 MongoDB</span>
-    </div>
-  </div>
-
-  <div class="marquee-row">
-    <div class="marquee-track track-right">
-      <span class="skill-pill">⚛️ React.js</span><span class="skill-pill">▲ Next.js</span><span class="skill-pill">📊 D3.js</span><span class="skill-pill">📈 Chart.js</span><span class="skill-pill">🗺 React-Leaflet</span><span class="skill-pill">🤖 scikit-learn</span><span class="skill-pill">🌲 XGBoost</span><span class="skill-pill">🧠 TensorFlow</span><span class="skill-pill">🐼 Pandas</span><span class="skill-pill">🔢 NumPy</span><span class="skill-pill">🔍 SHAP</span><span class="skill-pill">🔗 LangChain</span><span class="skill-pill">🗂 ChromaDB</span><span class="skill-pill">⚡ Groq</span><span class="skill-pill">✨ Gemini</span><span class="skill-pill">🎙 Deepgram</span><span class="skill-pill">🔊 Cartesia</span>
-      <span class="skill-pill">⚛️ React.js</span><span class="skill-pill">▲ Next.js</span><span class="skill-pill">📊 D3.js</span><span class="skill-pill">📈 Chart.js</span><span class="skill-pill">🗺 React-Leaflet</span><span class="skill-pill">🤖 scikit-learn</span><span class="skill-pill">🌲 XGBoost</span><span class="skill-pill">🧠 TensorFlow</span><span class="skill-pill">🐼 Pandas</span><span class="skill-pill">🔢 NumPy</span><span class="skill-pill">🔍 SHAP</span><span class="skill-pill">🔗 LangChain</span><span class="skill-pill">🗂 ChromaDB</span><span class="skill-pill">⚡ Groq</span><span class="skill-pill">✨ Gemini</span><span class="skill-pill">🎙 Deepgram</span><span class="skill-pill">🔊 Cartesia</span>
-    </div>
-  </div>
-
-  <div class="marquee-row">
-    <div class="marquee-track track-left">
-      <span class="skill-pill">🐳 Docker</span><span class="skill-pill">🏗 Terraform</span><span class="skill-pill">📨 Redpanda</span><span class="skill-pill">🪣 MinIO (S3)</span><span class="skill-pill">📉 Prometheus</span><span class="skill-pill">🔭 OpenTelemetry</span><span class="skill-pill">🔁 CI/CD</span><span class="skill-pill">🐙 Git &amp; GitHub</span><span class="skill-pill">🐧 Linux</span><span class="skill-pill">▲ Vercel</span><span class="skill-pill">🎨 Render</span><span class="skill-pill">🧩 Claude Code</span>
-      <span class="skill-pill">🐳 Docker</span><span class="skill-pill">🏗 Terraform</span><span class="skill-pill">📨 Redpanda</span><span class="skill-pill">🪣 MinIO (S3)</span><span class="skill-pill">📉 Prometheus</span><span class="skill-pill">🔭 OpenTelemetry</span><span class="skill-pill">🔁 CI/CD</span><span class="skill-pill">🐙 Git &amp; GitHub</span><span class="skill-pill">🐧 Linux</span><span class="skill-pill">▲ Vercel</span><span class="skill-pill">🎨 Render</span><span class="skill-pill">🧩 Claude Code</span>
-    </div>
-  </div>
-
-  <div class="education-row">
-    <div class="skill-group">
-      <h4>MCA — PES University, Bengaluru</h4>
-      <p>2025–2027, final year, available immediately</p>
-    </div>
-    <div class="skill-group">
-      <h4>BCA — Amrita Vishwa Vidyapeetham, Mysuru</h4>
-      <p>2022–2025</p>
-    </div>
+  <div class="school">
+    <div><h3>MCA, PES University, Bengaluru</h3><p>2025 to 2027. Final year, available immediately.</p></div>
+    <div><h3>BCA, Amrita Vishwa Vidyapeetham, Mysuru</h3><p>2022 to 2025.</p></div>
   </div>
 </section>
 
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="section-head">
-    <p class="eyebrow mono">GET IN TOUCH</p>
-    <h2>Available immediately, remote or Bengaluru</h2>
-    <p class="section-sub">Final-year MCA student open to backend, AI/ML, and systems engineering roles.</p>
+<section class="contact" id="contact">
+  <div>
+    <h2>Say hello</h2>
+    <p>I'm open to backend, AI/ML and systems engineering roles, remote or in Bengaluru.</p>
+    <p class="mail"><a href="mailto:gbabhi125@gmail.com">gbabhi125@gmail.com</a> <button type="button" class="pill" id="copyMail">Copy</button></p>
+    <p class="go"><a class="pill" href="https://linkedin.com/in/gb-abhilash-0a8477299" target="_blank" rel="noopener">LinkedIn</a> <a class="pill" href="https://github.com/gbabhi125-svg" target="_blank" rel="noopener">GitHub</a></p>
+    <h3>Resumes</h3>
+    <ul class="resumes">
+      <li><a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" download>AI and full-stack engineer</a> <span>General resume</span></li>
+      <li><a href="assets/resumes/GB_Abhilash_Resume_Backend.pdf" download>Backend developer</a> <span>Go and Python systems</span></li>
+      <li><a href="assets/resumes/GB_Abhilash_Resume_FullStack.pdf" download>Full-stack developer</a> <span>React, Next.js, Python</span></li>
+      <li><a href="assets/resumes/GB_Abhilash_Resume_DataScientist.pdf" download>Data scientist</a> <span>Python, ML, benchmarking</span></li>
+    </ul>
   </div>
-  <div class="hero-links" style="justify-content:center">
-    <a href="mailto:gbabhi125@gmail.com" class="hl-btn primary">gbabhi125@gmail.com</a>
-    <a href="https://linkedin.com/in/gb-abhilash-0a8477299" target="_blank" rel="noopener" class="hl-btn">LinkedIn</a>
-    <a href="https://github.com/gbabhi125-svg" target="_blank" rel="noopener" class="hl-btn">GitHub</a>
-  </div>
-  <div class="resume-grid">
-    <a href="assets/resumes/GB_Abhilash_Resume_AI_FullStack.pdf" download class="resume-card">AI &amp; Full-Stack Engineer<small>General resume</small></a>
-    <a href="assets/resumes/GB_Abhilash_Resume_Backend.pdf" download class="resume-card">Backend Developer<small>Go &amp; Python systems</small></a>
-    <a href="assets/resumes/GB_Abhilash_Resume_FullStack.pdf" download class="resume-card">Full-Stack Developer<small>React, Next.js, Python</small></a>
-    <a href="assets/resumes/GB_Abhilash_Resume_DataScientist.pdf" download class="resume-card">Data Scientist<small>Python, ML, benchmarking</small></a>
-  </div>
+  <img src="assets/robot-wave.webp" width="745" height="1080" loading="lazy" decoding="async" alt="The red robot waves and holds a letter">
 </section>
+</main>
 
 <footer>
-  <p class="mono">Built by G B Abhilash · 2026</p>
-  <p class="mono gh-live" id="ghStats"><span class="gh-dot"></span>pulling live GitHub stats…</p>
+  <p>Built by G B Abhilash, 2026</p>
+  <p id="ghStats"></p>
 </footer>
 
-<script src="script.js"></script>
+<dialog id="palette" aria-label="Search this page">
+  <input type="text" id="paletteInput" placeholder="Project, section or link" autocomplete="off" spellcheck="false" aria-label="Project, section or link">
+  <ul id="paletteList"></ul>
+</dialog>
 </body>
 </html>
