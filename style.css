@@ -133,6 +133,8 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
   padding:28px; transition:border-color .25s; will-change:transform;
 }
 .bento-card:hover{border-color:var(--cyan);}
+.bento-card--wide{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:32px; align-items:center;}
+.bc-shot img{display:block; width:100%; height:auto;}
 .bc-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
 .bc-dot{width:10px; height:10px; border-radius:50%; box-shadow:0 0 10px currentColor;}
 .c-cyan{background:var(--cyan); color:var(--cyan);}
@@ -146,6 +148,7 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
 .bc-tag{color:var(--label); font-size:12.5px;}
 .bc-desc{color:var(--sub); font-size:14.5px; margin-bottom:18px;}
 .bc-metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px;}
+.bento-card--wide .bc-metrics{grid-template-columns:repeat(2,1fr);}
 .bc-metrics div strong{display:block; font-family:ui-monospace,monospace; font-size:16px; color:var(--text);}
 .bc-metrics div small{color:var(--label); font-size:10.5px;}
 .bc-links{display:flex; gap:16px;}
@@ -183,7 +186,9 @@ section{padding:100px 48px; max-width:1180px; margin:0 auto;}
   z-index:0; pointer-events:none; opacity:.85;
 }
 .orbit-system.orbit-bg .planet{ pointer-events:auto; }
-section#work, section#skills{ position:relative; }
+/* The outer rings are wider than a phone. Without the clip, phones widen the
+   whole page to fit them and show everything zoomed out. */
+section#work, section#skills{ position:relative; overflow-x:clip; }
 section#work > *:not(.orbit-bg), section#skills > *:not(.orbit-bg){
   position:relative; z-index:1;
 }
@@ -284,7 +289,10 @@ footer{text-align:center; padding:40px; color:var(--label); font-size:12.5px; bo
   .skills-grid{grid-template-columns:1fr;}
   .resume-grid{grid-template-columns:1fr;}
   .bc-metrics{grid-template-columns:1fr 1fr;}
+  .bento-card--wide{grid-template-columns:minmax(0,1fr); gap:20px;}
   #nav{padding:16px 20px;}
+  .nav-logo{font-size:14px; letter-spacing:0;}
+  .nav-right{gap:10px;}
 }
 
 /* ── BOOT SEQUENCE ── */
@@ -334,7 +342,7 @@ body.no-scroll{overflow:hidden;}
 
 /* ── PROJECT DEEP DIVE PANEL ── */
 .orbit-panel--lg{max-width:760px;}
-.orbit-panel--lg.open{max-height:640px; padding:26px 30px;}
+.orbit-panel--lg.open{max-height:2000px; padding:26px 30px;}
 .op-head h4{color:var(--cyan); font-size:18px; margin-bottom:2px;}
 .op-sub{color:var(--sub); font-size:13px; margin-bottom:14px;}
 .op-desc{color:var(--sub); font-size:14px; line-height:1.7; margin-bottom:16px;}

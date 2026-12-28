@@ -409,6 +409,12 @@ initFloaters();
 // with the real Code/Live links at the bottom.
 // ─────────────────────────────────────────────────────────────────
 const PROJECT_DETAILS = {
+  streamsplice: {
+    title: 'StreamSplice', sub: 'LLM Gateway That Survives Provider Failure, in Go',
+    desc: "Before the first token, a failed model is swapped without a trace. After it, the text already sent goes to the next model as an unfinished reply, with the exact words where it has to begin. The gateway holds the new text back until it finds those words, so the two halves meet exactly, even inside a word. A model that goes back to an earlier sentence is asked again before the reader sees anything. Testing on real models found 10 bad joins in 34, and those two changes brought it to none in 97. Circuit breakers, rate limits, load shedding, live config reload and Prometheus metrics sit around it, in one Go binary with no dependencies. An answer that cannot be finished is reported as incomplete, never passed off as whole.",
+    metrics: [['5,000 / 5,000', 'answers finished in simulated outages, 771 without it'], ['97 real cuts', 'none repeated or broke a word, 2 read clumsily'], ['0.36s', 'median takeover between real models'], ['~0.25ms', 'added to the first token, median']],
+    links: [['Code →', 'https://github.com/gbabhi125-svg/streamsplice'], ['Live →', 'https://streamsplice.vercel.app']]
+  },
   aase: {
     title: 'AASE', sub: 'Agent Autopsy & Self-Evolution Engine',
     desc: "Detects why an LLM agent failed through deterministic checks and a three-agent debate, then rewrites the agent's own system prompt with no retraining.",
@@ -560,7 +566,7 @@ if (heroSection) {
 
   const LINES = [
     '> initializing gbabhilash.sys',
-    '> loading modules: aase, telemastream, zerol7',
+    '> loading modules: streamsplice, aase, telemastream, zerol7',
     '> loading modules: agrosentinel, agrivein, x-uba, sini, taskforge',
     '> calibrating orbit mechanics',
     '> rendering galaxy',
@@ -616,6 +622,7 @@ if (heroSection) {
     { label: 'Go to Research', tag: 'section', action: () => scrollToId('research') },
     { label: 'Go to Skills', tag: 'section', action: () => scrollToId('skills') },
     { label: 'Go to Contact', tag: 'section', action: () => scrollToId('contact') },
+    { label: 'Open StreamSplice', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('streamsplice'), 250); } },
     { label: 'Open AASE', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('aase'), 250); } },
     { label: 'Open TelemaStream', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('telemastream'), 250); } },
     { label: 'Open ZeroL7', tag: 'project', action: () => { scrollToId('work'); setTimeout(() => openProjectPanel('zerol7'), 250); } },

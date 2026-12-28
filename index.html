@@ -160,6 +160,11 @@
         <span class="planet-dot"></span><span class="planet-label">TaskForge</span>
       </button>
     </div>
+    <div class="orbit-ring" style="width:860px;height:860px;margin:-430px 0 0 -430px;animation-duration:86s;">
+      <button class="planet c-amber" style="animation-duration:86s;" data-project="streamsplice" data-url="https://streamsplice.vercel.app" aria-label="Open StreamSplice">
+        <span class="planet-dot"></span><span class="planet-label">StreamSplice</span>
+      </button>
+    </div>
   </div>
   <p class="orbit-hint mono">click a planet to open it</p>
   <div class="orbit-panel orbit-panel--lg" id="projectOrbitPanel">
@@ -174,6 +179,28 @@
   </div>
 
   <div class="bento">
+    <article class="bento-card bento-card--wide">
+      <a class="bc-shot" href="https://streamsplice.vercel.app" target="_blank" rel="noopener"><img src="assets/streamsplice-desk.webp" width="698" height="540" loading="lazy" alt="The live page: a yellow 3D switchboard desk. The first model's plug has been pulled out, the second one is in the jack, and lamps show who wrote each word."></a>
+      <div class="bc-body">
+      <div class="bc-head">
+        <span class="bc-dot c-amber"></span>
+        <h3>StreamSplice</h3>
+        <span class="bc-tag">LLM Gateway That Survives Provider Failure, in Go</span>
+      </div>
+      <p class="bc-desc">An OpenAI-compatible gateway that keeps an answer going when the model writing it dies. The half-finished text moves to the next model, the overlap is removed, and the reader sees one unbroken reply in the same stream. On the live page, real Groq and Gemini models are cords in a 3D switchboard. Ask a question, pull the plug on the one that is writing, and watch another finish its sentence.</p>
+      <div class="bc-metrics">
+        <div><strong>5,000 / 5,000</strong><small>answers finished in simulated outages, 771 without it</small></div>
+        <div><strong>~0.25ms</strong><small>added to the first token, median</small></div>
+        <div><strong>97 real cuts</strong><small>none repeated or broke a word, 2 read clumsily</small></div>
+        <div><strong>0.36s</strong><small>median takeover between real models</small></div>
+      </div>
+      <div class="bc-links">
+        <a href="https://github.com/gbabhi125-svg/streamsplice" target="_blank" rel="noopener">Code →</a>
+        <a href="https://streamsplice.vercel.app" target="_blank" rel="noopener">Live →</a>
+      </div>
+      </div>
+    </article>
+
     <article class="bento-card">
       <div class="bc-head">
         <span class="bc-dot c-cyan"></span>
