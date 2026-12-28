@@ -233,7 +233,7 @@ export async function createRobot(canvas, { onSlow = () => {} } = {}) {
     // The robot is 5.7 wide with its cord. It stands behind the bottom edge of
     // the canvas, and a tall canvas shows more of its body.
     const top = 2.72;
-    const wide = box.width > 700;
+    const wide = box.width > 700 && box.width > box.height * 1.15;
     const scale = Math.min(box.width / 5.9, box.height / (top + (wide ? 2.35 : 2.75)));
     const tall = box.height / scale;
     const middle = Math.max(top - tall, -5) + tall / 2;

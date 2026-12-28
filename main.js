@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// The wide layout. A phone showing the desktop site is wide but tall, and keeps the phone layout.
+const roomy = matchMedia("(min-width: 60rem) and (min-aspect-ratio: 2/3)");
 
 // ---- the name: letters near your finger stretch, and the others make room
 const nameBox = $("name");
@@ -41,7 +43,7 @@ function layName() {
 function sizeName() {
   const room = nameBox.clientWidth;
   const even = widths.reduce((sum, w) => sum + widthAt(w, 64), 0);
-  const tallest = innerWidth >= 960 ? innerHeight * 0.52 : innerHeight * 0.26;
+  const tallest = roomy.matches ? innerHeight * 0.52 : innerHeight * 0.26;
   size = Math.min(room / even, tallest);
   nameBox.style.fontSize = `${size}px`;
   layName();
@@ -128,14 +130,55 @@ hero.addEventListener("touchmove", (e) => {
 hero.addEventListener("touchstart", (e) => follow(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
 for (const end of ["touchend", "touchcancel"]) hero.addEventListener(end, () => { touchX = null; stir(); });
 
+// ---- the belt. It is a real scroller, so a swipe works by itself; this only
+// keeps it moving, joins its two ends, and lets go while someone holds it.
+const ride = $("ride");
+{
+  let at = 0, last = 0, rest = 0, seen = false, held = false;
+  const half = () => ride.firstElementChild.offsetWidth;
+  const step = (now) => {
+    if (!seen) return;
+    requestAnimationFrame(step);
+    const dt = Math.min(60, now - last);
+    last = now;
+    if (held || now < rest) { at = ride.scrollLeft; return; }
+    at += (dt * half()) / 60000;
+    if (at >= half()) at -= half();
+    ride.scrollLeft = at;
+  };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting === seen || calm) return;
+    seen = e.isIntersecting;
+    last = performance.now();
+    at = ride.scrollLeft;
+    if (seen) requestAnimationFrame(step);
+  }).observe(ride);
+  const hold = () => { held = true; };
+  const free = () => { held = false; rest = performance.now() + 1600; };
+  ride.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold(); });
+  ride.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") free(); });
+  ride.addEventListener("touchstart", hold, { passive: true });
+  for (const end of ["touchend", "touchcancel"]) ride.addEventListener(end, free);
+  ride.addEventListener("focusin", hold);
+  ride.addEventListener("focusout", free);
+  // Swiping past either end carries on from the other one.
+  ride.addEventListener("scroll", () => {
+    if (ride.scrollLeft >= half()) ride.scrollLeft -= half();
+    else if (ride.scrollLeft <= 0 && (held || performance.now() < rest)) ride.scrollLeft = half() - 1;
+  }, { passive: true });
+}
+
+// How far down the bar at the top reaches.
+const below = () => (roomy.matches ? 88 : 4.5 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+
 // ---- the stack of cards. Each one stops where all of it can be read, and
 // sinks back a little when the next one covers it.
 const cards = [...document.querySelectorAll(".card")];
 let tops = [];
 function placeCards() {
-  const bar = innerWidth >= 960 ? 88 : 72;
+  const bar = below();
   const screen = document.documentElement.clientHeight;
-  tops = cards.map((card, i) => Math.min(bar + (innerWidth >= 960 ? i * 5 : 0), screen - card.offsetHeight - 14));
+  tops = cards.map((card, i) => Math.min(bar + (roomy.matches ? i * 5 : 0), screen - card.offsetHeight - 14));
   cards.forEach((card, i) => card.style.setProperty("--top", `${tops[i]}px`));
   onScroll();
 }
@@ -156,7 +199,7 @@ addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimatio
 const watch = new ResizeObserver(placeCards);
 cards.forEach((card) => watch.observe(card));
 let lastSize = "";
-addEventListener("resize", () => { const now = `${innerWidth}`; if (now !== lastSize || innerWidth >= 960) { lastSize = now; placeCards(); } });
+addEventListener("resize", () => { const now = `${innerWidth}`; if (now !== lastSize || roomy.matches) { lastSize = now; placeCards(); } });
 placeCards();
 
 // A stuck card has no fixed place of its own, so add up the ones before it.
@@ -168,7 +211,7 @@ function goTo(id) {
   const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
   const before = cards.slice(0, index).reduce((sum, c) => sum + c.offsetHeight + gap, 0);
   const top = stack.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(stack).paddingTop) + before;
-  scrollTo({ top: top - (innerWidth >= 960 ? 88 : 72), behavior });
+  scrollTo({ top: top - below(), behavior });
 }
 document.addEventListener("click", (e) => {
   const link = e.target.closest('a[href^="#"]');
